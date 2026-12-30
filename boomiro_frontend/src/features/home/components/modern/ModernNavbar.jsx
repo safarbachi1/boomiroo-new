@@ -625,11 +625,6 @@ export default function ModernNavbar({ hasBanner = false }) {
                           </span>
                           <span>{item.title}</span>
                         </span>
-                        <ChevronLeft
-                          className={`h-3.5 w-3.5 opacity-35 transition group-hover:-translate-x-0.5 group-hover:opacity-100 ${
-                            isActive ? 'text-white opacity-90' : ''
-                          }`}
-                        />
                       </Link>
                     );
                   })}
