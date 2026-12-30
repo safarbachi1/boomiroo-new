@@ -231,7 +231,7 @@ export default function ModernHomePage({
       <HeroImagePreload banner={bannerRes} />
       <PromoBanner banner={homeInfoData?.advertisements_banner} />
 
-      <div className={`pointer-events-none fixed left-0 z-40 flex w-full justify-center ${hasBanner ? 'top-[60px]' : 'top-0'}`}>
+      <div className={`pointer-events-none fixed left-0 z-40 flex w-full justify-center bg-[#062122]/85 border-b border-white/10 backdrop-blur-xl ${hasBanner ? 'top-[60px]' : 'top-0'}`}>
         <Navbar />
       </div>
 
@@ -267,7 +267,7 @@ export default function ModernHomePage({
               سراسر ایران
             </p>
 
-            <div className="mx-auto mt-8 flex max-w-4xl flex-col items-center justify-center rounded-3xl border border-white/80 bg-white/95 p-3 shadow-[0_28px_65px_-16px_rgba(6,33,34,0.55)] backdrop-blur-xl sm:p-4">
+            <div className="mx-auto mt-8 inline-flex w-full max-w-[600px] flex-col items-center justify-center rounded-3xl border border-white/80 bg-white/95 p-2.5 shadow-[0_28px_65px_-16px_rgba(6,33,34,0.55)] backdrop-blur-xl sm:p-3">
               <Searchbar prefetchedData={searchbarData} />
             </div>
 
