@@ -18,6 +18,7 @@ use App\Http\Controllers\API\AccommodationStepController;
 use App\Http\Controllers\API\BoombaanReservationController;
 use App\Http\Controllers\API\TourReservationController;
 use App\Http\Controllers\API\AboutUsController;
+use App\Http\Controllers\API\BlogController;
 use App\Http\Controllers\API\ReviewController;
 use App\Http\Controllers\API\FavoriteController;
 use App\Http\Controllers\API\FaqController;
@@ -466,3 +467,10 @@ Route::middleware('auth:sanctum')->prefix('alerts')->group(function () {
 });
 
 Route::get('/about-us', [AboutUsController::class, 'index']);
+
+Route::prefix('blog')->group(function () {
+    Route::get('/landing', [BlogController::class, 'landing']);
+    Route::get('/posts', [BlogController::class, 'index']);
+    Route::get('/posts/search', [BlogController::class, 'search']);
+    Route::get('/posts/{slugOrId}', [BlogController::class, 'show']);
+});
