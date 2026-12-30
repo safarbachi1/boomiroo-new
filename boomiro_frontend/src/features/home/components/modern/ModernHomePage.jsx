@@ -457,7 +457,6 @@ export default function ModernHomePage({
 
         {/* Amazing Discounts */}
         {homeInfoData?.amazing_discounts?.length > 0 ? (
-          {/* Amazing Discounts — Full-width Soft Yellow with Persian Eslimi SVG Pattern */}
           <section
             id="discounts-sec"
             className="relative my-6 overflow-hidden bg-gradient-to-l from-[#FFF1B8] via-[#FFEA9E] to-[#FFE07D] py-8 sm:py-9"
