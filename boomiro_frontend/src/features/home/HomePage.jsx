@@ -13,6 +13,7 @@ import PromoBanner from '@/components/ui/banner/PromoBanner';
 import { getOptimizedHomePageData } from './cache';
 import HeroImagePreload from './components/HeroImagePreload';
 import HomeBelowFold from './components/HomeBelowFold';
+import ModernHomePage from './components/modern/ModernHomePage';
 
 export const metadata = {
   title: 'بومیرو - رزرو اقامتگاه و تور',
@@ -25,7 +26,25 @@ export const metadata = {
   },
 };
 
+async function getActiveFrontendTheme(fallback = 'classic') {
+  try {
+    const res = await fetch('https://panel.boomiro.com/api/theme', {
+      cache: 'no-store',
+    });
+    if (!res.ok) return fallback;
+    const data = await res.json();
+    return data?.frontend_theme === 'modern' ? 'modern' : 'classic';
+  } catch {
+    return fallback;
+  }
+}
+
 export default async function OptimizedHomePage() {
+  const [homePayload, activeTheme] = await Promise.all([
+    getOptimizedHomePageData(),
+    getActiveFrontendTheme('classic'),
+  ]);
+
   const {
     bannerRes,
     citiesRes,
@@ -34,7 +53,19 @@ export default async function OptimizedHomePage() {
     popularAccomsData,
     footerLinks,
     searchbarData,
-  } = await getOptimizedHomePageData();
+  } = homePayload;
+
+  if (activeTheme === 'modern') {
+    return (
+      <ModernHomePage
+        bannerRes={bannerRes}
+        announcementsData={announcementsData}
+        homeInfoData={homeInfoData}
+        footerLinks={footerLinks}
+        searchbarData={searchbarData}
+      />
+    );
+  }
 
   return (
     <>

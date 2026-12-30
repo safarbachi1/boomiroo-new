@@ -474,3 +474,9 @@ Route::prefix('blog')->group(function () {
     Route::get('/posts/search', [BlogController::class, 'search']);
     Route::get('/posts/{slugOrId}', [BlogController::class, 'show']);
 });
+
+Route::get('/theme', function () {
+    return response()->json([
+        'frontend_theme' => \App\Models\Setting::query()->value('frontend_theme') ?: 'classic',
+    ]);
+});

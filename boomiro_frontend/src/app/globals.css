@@ -3034,3 +3034,18 @@
     bottom: 88px !important;
   }
 }
+
+/* Modern homepage theme utilities (scoped, does not affect Classic mode) */
+.modern-h-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes modernKenBurns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+.modern-ken-burns {
+  animation: modernKenBurns 26s ease-in-out infinite;
+}
