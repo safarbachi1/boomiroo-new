@@ -35,7 +35,7 @@ function ScrollToTopButton() {
     <div
       className={`fixed right-4 z-50 h-[60px] w-[60px] rounded-full p-[4px] transition-all duration-300 ease-in-out ${
         isVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
-      } ${isHideScrollButton ? 'hidden lg:block' : ''} bottom-24 lg:bottom-[96px]`}
+      } ${isHideScrollButton ? 'hidden lg:block' : ''} bottom-[144px] lg:bottom-[144px]`}
       style={{
         background: `conic-gradient(var(--color-brand-primary) ${scrollProgress}%, #E5E7EB ${scrollProgress}%)`,
       }}
