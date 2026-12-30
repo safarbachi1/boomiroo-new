@@ -1,0 +1,27 @@
+{
+  "name": "بومیرو - مرجع اقامتگاه ها و رویداد های روستایی",
+  "short_name": "بومیرو",
+  "description": "رزرو اقامتگاه های روستایی و تورهای بوم گردی در سراسر ایران",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/logo2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["travel", "tourism", "accommodation"],
+  "lang": "fa-IR",
+  "dir": "rtl"
+}

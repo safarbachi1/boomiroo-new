@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تست درگاه پرداخت بانک ملت</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'vazir', Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        .test-section p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-secondary {
+            background: #6c757d;
+        }
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        .info {
+            background: #e7f3ff;
+            border-right: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .info h3 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        .info ul {
+            margin-right: 20px;
+            color: #555;
+        }
+        .info li {
+            margin-bottom: 5px;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border-right: 4px solid #28a745;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border-right: 4px solid #dc3545;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 تست درگاه پرداخت بانک ملت</h1>
+        
+        <div class="info">
+            <h3>راهنمای تست:</h3>
+            <ul>
+                <li>روت <strong>/api/payment/test-redirect</strong>: هدایت مستقیم به درگاه پرداخت</li>
+                <li>روت <strong>/api/payment/test-gateway</strong>: دریافت اطلاعات JSON و لینک پرداخت</li>
+                <li>مبلغ پیش‌فرض: 1000 تومان</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>🔗 تست 1: هدایت مستقیم به درگاه</h2>
+            <p>با کلیک روی دکمه زیر، مستقیماً به صفحه درگاه پرداخت هدایت می‌شوید.</p>
+            <label for="amount1">مبلغ (تومان):</label>
+            <input type="number" id="amount1" value="1000" min="1000" step="1000">
+            <label for="gateway1">درگاه پرداخت:</label>
+            <select id="gateway1"></select>
+            <button class="btn" onclick="testRedirect()">🚀 رفتن به درگاه پرداخت</button>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 تست 2: دریافت اطلاعات JSON</h2>
+            <p>با کلیک روی دکمه زیر، اطلاعات تراکنش و لینک پرداخت را دریافت می‌کنید.</p>
+            <label for="amount2">مبلغ (تومان):</label>
+            <input type="number" id="amount2" value="1000" min="1000" step="1000">
+            <label for="gateway2">درگاه پرداخت:</label>
+            <select id="gateway2"></select>
+            <button class="btn btn-secondary" onclick="testGateway()">📊 دریافت اطلاعات</button>
+            <div id="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>⚙️ بررسی تنظیمات</h2>
+            <label for="gateway3">درگاه پرداخت:</label>
+            <select id="gateway3"></select>
+            <button class="btn btn-secondary" onclick="checkConfig()">🔍 بررسی تنظیمات</button>
+            <div id="configResult"></div>
+        </div>
+    </div>
+
+    <script>
+        const apiBaseUrl = "https://panel.boomiro.com";
+        const defaultGateways = ['mellat', 'sadad', 'sep'];
+        const gatewayLabels = {
+            mellat: 'بانک ملت',
+            sadad: 'سداد',
+            sep: 'بانک سامان (SEP)',
+        };
+        let activeGateways = [...defaultGateways];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            populateGatewaySelects(activeGateways);
+        });
+
+        function populateGatewaySelects(gateways = activeGateways) {
+            const uniqueGateways = [...new Set(gateways.length ? gateways : defaultGateways)];
+            activeGateways = uniqueGateways;
+            const selectIds = ['gateway1', 'gateway2', 'gateway3'];
+
+            selectIds.forEach((id) => {
+                const select = document.getElementById(id);
+                if (!select) {
+                    return;
+                }
+
+                const previousValue = select.value;
+
+                select.innerHTML = uniqueGateways.map((gateway) => {
+                    const label = gatewayLabels[gateway] ?? gateway;
+                    return `<option value="${gateway}">${label}</option>`;
+                }).join('');
+
+                if (uniqueGateways.includes(previousValue)) {
+                    select.value = previousValue;
+                } else if (select.options.length) {
+                    select.value = select.options[0].value;
+                }
+            });
+        }
+
+        function syncGatewaysFromResponse(data) {
+            if (data && Array.isArray(data.available_gateways) && data.available_gateways.length) {
+                populateGatewaySelects(data.available_gateways);
+            }
+        }
+
+        function getSelectedGateway(selectId) {
+            const select = document.getElementById(selectId);
+            if (select && select.value) {
+                return select.value;
+            }
+
+            return activeGateways[0] ?? defaultGateways[0];
+        }
+
+        function renderConfigList(items) {
+            if (!items || typeof items !== 'object') {
+                return '';
+            }
+
+            const entries = Object.entries(items);
+            if (!entries.length) {
+                return '';
+            }
+
+            return `<ul>${entries.map(([key, value]) => `<li><strong>${key}:</strong> ${value}</li>`).join('')}</ul>`;
+        }
+
+        function renderGatewayList(gateways) {
+            if (!Array.isArray(gateways) || !gateways.length) {
+                return '';
+            }
+
+            return `<ul>${gateways.map((gateway) => `<li>${gatewayLabels[gateway] ?? gateway}</li>`).join('')}</ul>`;
+        }
+
+        function testRedirect() {
+            const amount = document.getElementById('amount1').value;
+            const gateway = getSelectedGateway('gateway1');
+            window.location.href = `${apiBaseUrl}/api/payment/test-redirect/${amount}?gateway=${gateway}`;
+        }
+
+        async function testGateway() {
+            const amount = document.getElementById('amount2').value;
+            const gateway = getSelectedGateway('gateway2');
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="status">در حال برقراری ارتباط...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/api/payment/test-gateway?amount=${amount}&gateway=${gateway}`);
+                const data = await response.json();
+
+                syncGatewaysFromResponse(data);
+
+                if (data.success) {
+                    const testInfo = data.test_info ?? {};
+                    resultDiv.innerHTML = `
+                        <div class="status success">
+                            <h3>✓ موفق!</h3>
+                            <p><strong>درگاه:</strong> ${gatewayLabels[data.gateway] ?? data.gateway ?? gatewayLabels[gateway] ?? gateway}</p>
+                            <p><strong>RefId:</strong> ${data.ref_id ?? '-'}</p>
+                            <p><strong>مبلغ:</strong> ${(data.amount ?? amount).toLocaleString()} تومان</p>
+                            ${testInfo.transaction_id ? `<p><strong>Transaction ID:</strong> ${testInfo.transaction_id}</p>` : ''}
+                            <br>
+                            <a href="${data.payment_url}" target="_blank" class="btn" style="margin-top: 10px;">
+                                🔗 رفتن به درگاه پرداخت
+                            </a>
+                            <br>
+                            <a href="${data.redirect_url}" target="_blank" class="btn btn-secondary" style="margin-top: 10px;">
+                                🔄 استفاده از Redirect URL
+                            </a>
+                        </div>
+                        <pre style="background: #f5f5f5; padding: 15px; border-radius: 5px; margin-top: 15px; overflow-x: auto;">${JSON.stringify(data, null, 2)}</pre>
+                        ${data.available_gateways ? `<div class="info" style="margin-top: 15px;"><h3>درگاه‌های فعال:</h3>${renderGatewayList(data.available_gateways)}</div>` : ''}
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="status error">
+                            <h3>✗ خطا!</h3>
+                            <p><strong>پیام:</strong> ${data.message ?? 'خطای ناشناخته'}</p>
+                            ${data.gateway ? `<p><strong>درگاه:</strong> ${gatewayLabels[data.gateway] ?? data.gateway}</p>` : ''}
+                            ${data.error ? `<p><strong>خطا:</strong> ${data.error}</p>` : ''}
+                            ${renderConfigList(data.check_config)}
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div class="status error">
+                        <h3>✗ خطا در ارتباط!</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function checkConfig() {
+            const configResultDiv = document.getElementById('configResult');
+            const gateway = getSelectedGateway('gateway3');
+            configResultDiv.innerHTML = '<div class="status">در حال بررسی...</div>';
+
+            try {
+                const response = await fetch(`${apiBaseUrl}/api/payment/test-gateway?amount=1000&gateway=${gateway}`);
+                const data = await response.json();
+
+                syncGatewaysFromResponse(data);
+
+                const configItems = data.check_config ?? data.debug_info?.config ?? null;
+
+                if (configItems) {
+                    configResultDiv.innerHTML = `
+                        <div class="status ${data.success ? 'success' : 'error'}">
+                            <h3>وضعیت تنظیمات برای ${gatewayLabels[gateway] ?? gateway}:</h3>
+                            ${renderConfigList(configItems)}
+                            ${!data.success ? '<p style="margin-top: 10px;"><strong>نکته:</strong> لطفاً تنظیمات را در فایل .env بررسی کنید.</p>' : ''}
+                        </div>
+                    `;
+                } else {
+                    configResultDiv.innerHTML = `
+                        <div class="status error">
+                            <p>خطا در بررسی تنظیمات</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                configResultDiv.innerHTML = `
+                    <div class="status error">
+                        <p>خطا در ارتباط با سرور: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

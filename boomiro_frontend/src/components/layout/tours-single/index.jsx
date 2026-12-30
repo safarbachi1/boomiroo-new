@@ -1,0 +1,10 @@
+export { default as TourIntroduction } from './TourIntroduction';
+export { default as TourSchedule } from './TourSchedule';
+export { default as TourActivities } from './TourActivities';
+export { default as TourServices } from './TourServices';
+export { default as TourAccommodation } from './TourAccommodation';
+export { default as TourMap } from './TourMap';
+export { default as TourDestinationFacilities } from './TourDestinationFacilities';
+export { default as TourRequiredItems } from './TourRequiredItems';
+export { default as TourTerms } from './TourTerms';
+export { default as TourReviews } from './TourReviews';

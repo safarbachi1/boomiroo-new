@@ -1,0 +1,16 @@
+export { default as DestinationCard } from './DestinationCard';
+export { default as AnnouncementsCard } from './AnnouncementsCard';
+export { default as ZonesCard } from './ZonesCard';
+export { default as TourCard } from './TourCard';
+export { default as AccommodationCard } from './AccommodationCard';
+export { default as InfoCard } from './InfoCard';
+export { default as DiscountCard } from './DiscountCard';
+export { default as PopularToursCard } from './PopularToursCard';
+export { default as TourCategoriesCard } from './TourCategoriesCard';
+export { default as AccommodationReservationCard } from './AccommodationReservationCard';
+export { default as PaymentInfoCardAccommodation } from './PaymentInfoCardAccommodation';
+export { default as PaymentInfoCardTour } from './PaymentInfoCardTour';
+export { default as ConversationsCard } from './ConversationsCard';
+export { default as TeamMemberCard } from './TeamMemberCard';
+export { default as BlogCard } from "./BlogCard";
+export { default as AccommodationHostCard } from "./AccommodationHostCard";

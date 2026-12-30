@@ -1,0 +1,38 @@
+# Environment & secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies
+**/node_modules/
+boomiro_backend/vendor/
+boomiro_backend/vendor2/
+
+# Build & caches
+boomiro_frontend/.next/
+boomiro_backend/bootstrap/cache/*.php
+boomiro_backend/storage/framework/cache/data/*
+boomiro_backend/storage/framework/sessions/*
+boomiro_backend/storage/framework/views/*
+boomiro_backend/storage/logs/*.log
+boomiro_backend/storage/app/*
+!boomiro_backend/storage/**/.gitkeep
+!boomiro_backend/bootstrap/cache/.gitkeep
+boomiro_backend/public/storage
+boomiro_backend/public/storage_backup_*
+
+# Backups & archives
+*.tar.gz
+*.rar
+*.zip
+*.bak
+*.bak.*
+*.bak_*
+*.upload.tmp
+
+# OS / IDE / aaPanel
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.well-known/

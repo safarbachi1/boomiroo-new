@@ -1,0 +1,932 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+@import '../../font.css';
+
+@config 'tailwind.config.js';
+
+@layer utilities {
+    /* Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+}
+
+* {
+    font-family:EstedadFD;
+}
+.fi-topbar {
+    @apply bg-white/5 backdrop-blur-2xl
+}
+.primary-icon {
+    @apply bg-gradient-to-b from-primary-500 to-primary-600 rounded shadow text-white;
+}
+
+.fi-btn {
+    padding: .175rem 1.25rem;
+    @apply !rounded shadow
+}
+
+button.fi-btn-color-primary:not(.fi-btn-outlined),
+a.fi-btn-color-primary:not(.fi-btn-outlined) {
+    @apply bg-primary-500 hover:opacity-90 border-t border-t-primary-400 ring-1 ring-primary-600;
+}
+
+button.fi-btn-color-danger:not(.fi-btn-outlined),
+a.fi-btn-color-danger:not(.fi-btn-outlined) {
+    @apply bg-danger-500 hover:opacity-90 border-t border-t-danger-400 ring-1 ring-danger-600;
+}
+
+button.fi-btn-color-stone:not(.fi-btn-outlined),
+a.fi-btn-color-stone:not(.fi-btn-outlined) {
+    @apply text-white bg-stone-800 hover:opacity-90 border-t border-t-stone-600 ring-1 ring-stone-900;
+}
+
+button.fi-btn-color-info:not(.fi-btn-outlined),
+a.fi-btn-color-info:not(.fi-btn-outlined) {
+    @apply bg-blue-500 hover:opacity-90 border-t border-t-blue-400 ring-1 ring-blue-600;
+}
+
+button.fi-btn-color-success:not(.fi-btn-outlined),
+a.fi-btn-color-success:not(.fi-btn-outlined) {
+    @apply bg-green-500 hover:opacity-90 border-t border-t-green-400 ring-1 ring-green-600;
+}
+
+button.fi-btn-color-warning:not(.fi-btn-outlined),
+a.fi-btn-color-warning:not(.fi-btn-outlined) {
+    @apply bg-amber-500 hover:opacity-90 border-t border-t-amber-400 ring-1 ring-amber-600;
+}
+
+.fi-modal-close-overlay {
+    @apply backdrop-blur-sm;
+}
+
+.fi-badge {
+    @apply text-sm
+}
+
+.form-input-border {
+    @apply border-b pb-3 dark:border-gray-700
+}
+
+.filament-simple-alert {
+    @apply border border-custom-100 shadow-sm rounded-xl
+}
+
+/*.fi-form .fi-section {*/
+/*    @apply overflow-hidden*/
+/*}*/
+
+.fi-form .fi-section-header {
+    @apply bg-primary-100 dark:bg-gray-800 rounded-t-xl
+}
+
+.fi-form .fi-section-header-heading, .fi-section-header-icon {
+    @apply text-primary-900 dark:text-gray-300
+}
+
+/* Otp input */
+
+input.fi-otp-input[type=number] {
+    -webkit-appearance: textfield;
+    -moz-appearance: textfield;
+    appearance: textfield;
+    overflow: visible;
+}
+
+input.fi-otp-input[type=number]::-webkit-inner-spin-button,
+input.fi-otp-input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0
+}
+
+.-start-3 {
+    inset-inline-start: -.75rem
+}
+
+.mr-1 {
+    margin-right: .25rem
+}
+
+.ms-6 {
+    margin-inline-start: 1.5rem
+}
+
+.divide-solid > :not([hidden]) ~ :not([hidden]) {
+    border-style: solid
+}
+
+.bg-gray-500\/10 {
+    background-color: #6b72801a
+}
+
+.ring-1,
+.ring-4 {
+    box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+}
+
+.no-resize textarea {
+    @apply resize-none;
+}
+
+.table-repeater-component .choices input {
+    min-width: 100% !important;
+}
+
+.table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+    @apply sr-only text-sm !mb-2 block;
+}
+
+.table-repeater-column.has-hidden-label .fi-fo-field-wrp:has(.fi-checkbox-input) > label.fi-fo-checkbox-list-option-label {
+    @apply not-sr-only;
+}
+
+@media (min-width: calc(theme('screens.sm') + 1px)) {
+    .table-repeater-component.break-point-sm {
+        &.streamlined {
+            .fi-input-wrp,
+            .fi-fo-file-upload .filepond--root {
+                @apply ring-0 bg-transparent shadow-none;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
+            .fi-fo-field-wrp:has(.fi-checkbox-input),
+            .fi-fo-field-wrp:has(.fi-fo-radio) {
+                @apply py-2 px-3;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+                @apply inline-block mt-1;
+            }
+        }
+
+        .table-repeater-row {
+            @apply divide-x divide-gray-950/5 dark:divide-white/20;
+        }
+
+        .table-repeater-row-actions {
+            @apply justify-center;
+        }
+    }
+}
+
+@media (min-width: calc(theme('screens.md') + 1px)) {
+    .table-repeater-component.break-point-md {
+        &.streamlined {
+            .fi-input-wrp,
+            .fi-fo-file-upload .filepond--root {
+                @apply ring-0 bg-transparent shadow-none;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
+            .fi-fo-field-wrp:has(.fi-checkbox-input),
+            .fi-fo-field-wrp:has(.fi-fo-radio) {
+                @apply py-2 px-3;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+                @apply inline-block mt-1;
+            }
+        }
+
+        .table-repeater-row {
+            @apply divide-x divide-gray-950/5 dark:divide-white/20;
+        }
+
+        .table-repeater-row-actions {
+            @apply justify-center;
+        }
+    }
+}
+
+@media (min-width: calc(theme('screens.lg') + 1px)) {
+    .table-repeater-component.break-point-lg {
+        &.streamlined {
+            .fi-input-wrp,
+            .fi-fo-file-upload .filepond--root {
+                @apply ring-0 bg-transparent shadow-none;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
+            .fi-fo-field-wrp:has(.fi-checkbox-input),
+            .fi-fo-field-wrp:has(.fi-fo-radio) {
+                @apply py-2 px-3;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+                @apply inline-block mt-1;
+            }
+        }
+
+        .table-repeater-row {
+            @apply divide-x divide-gray-950/5 dark:divide-white/20;
+        }
+
+        .table-repeater-row-actions {
+            @apply justify-center;
+        }
+    }
+}
+
+@media (min-width: calc(theme('screens.xl') + 1px)) {
+    .table-repeater-component.break-point-xl {
+        &.streamlined {
+            .fi-input-wrp,
+            .fi-fo-file-upload .filepond--root {
+                @apply ring-0 bg-transparent shadow-none;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
+            .fi-fo-field-wrp:has(.fi-checkbox-input),
+            .fi-fo-field-wrp:has(.fi-fo-radio) {
+                @apply py-2 px-3;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+                @apply inline-block mt-1;
+            }
+        }
+
+        .table-repeater-row {
+            @apply divide-x divide-gray-950/5 dark:divide-white/20;
+        }
+
+        .table-repeater-row-actions {
+            @apply justify-center;
+        }
+    }
+}
+
+@media (min-width: calc(theme('screens.2xl') + 1px)) {
+    .table-repeater-component.break-point-2xl {
+        &.streamlined {
+            .fi-input-wrp,
+            .fi-fo-file-upload .filepond--root {
+                @apply ring-0 bg-transparent shadow-none;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-checkbox-list),
+            .fi-fo-field-wrp:has(.fi-checkbox-input),
+            .fi-fo-field-wrp:has(.fi-fo-radio) {
+                @apply py-2 px-3;
+            }
+
+            .fi-fo-field-wrp:has(.fi-fo-toggle) {
+                @apply inline-block mt-1;
+            }
+        }
+
+        .table-repeater-row {
+            @apply divide-x divide-gray-950/5 dark:divide-white/20;
+        }
+
+        .table-repeater-row-actions {
+            @apply justify-center;
+        }
+    }
+}
+
+@media (max-width: theme('screens.sm')) {
+    .table-repeater-component.break-point-sm table {
+        @apply block w-full;
+
+        thead {
+            @apply sr-only;
+        }
+
+        :is(tbody, th, td) {
+            @apply block !w-full;
+        }
+
+        label {
+            @apply text-start;
+        }
+
+        tr {
+            @apply p-4 !w-full flex flex-col gap-6;
+        }
+
+        tr td:last-of-type ul {
+            @apply px-0;
+        }
+
+        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+            @apply not-sr-only;
+        }
+    }
+}
+
+@media (max-width: theme('screens.md')) {
+    .table-repeater-component.break-point-md table {
+        @apply block w-full;
+
+        thead {
+            @apply sr-only;
+        }
+
+        :is(tbody, th, td) {
+            @apply block !w-full;
+        }
+
+        label {
+            @apply text-start;
+        }
+
+        tr {
+            @apply p-4 !w-full flex flex-col gap-6;
+        }
+
+        tr td:last-of-type ul {
+            @apply px-0;
+        }
+
+        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+            @apply not-sr-only;
+        }
+    }
+}
+
+@media (max-width: theme('screens.lg')) {
+    .table-repeater-component.break-point-lg table {
+        @apply block w-full;
+
+        thead {
+            @apply sr-only;
+        }
+
+        :is(tbody, th, td) {
+            @apply block !w-full;
+        }
+
+        label {
+            @apply text-start;
+        }
+
+        tr {
+            @apply p-4 !w-full flex flex-col gap-6;
+        }
+
+        tr td:last-of-type ul {
+            @apply px-0;
+        }
+
+        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+            @apply not-sr-only;
+        }
+    }
+}
+
+@media (max-width: theme('screens.xl')) {
+    .table-repeater-component.break-point-xl table {
+        @apply block w-full;
+
+        thead {
+            @apply sr-only;
+        }
+
+        :is(tbody, th, td) {
+            @apply block !w-full;
+        }
+
+        label {
+            @apply text-start;
+        }
+
+        tr {
+            @apply p-4 !w-full flex flex-col gap-6;
+        }
+
+        tr td:last-of-type ul {
+            @apply px-0;
+        }
+
+        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+            @apply not-sr-only;
+        }
+    }
+}
+
+@media (max-width: theme('screens.2xl')) {
+    .table-repeater-component.break-point-2xl table {
+        @apply block w-full;
+
+        thead {
+            @apply sr-only;
+        }
+
+        :is(tbody, th, td) {
+            @apply block !w-full;
+        }
+
+        label {
+            @apply text-start;
+        }
+
+        tr {
+            @apply p-4 !w-full flex flex-col gap-6;
+        }
+
+        tr td:last-of-type ul {
+            @apply px-0;
+        }
+
+        .table-repeater-column.has-hidden-label .fi-fo-field-wrp > label {
+            @apply not-sr-only;
+        }
+    }
+}
+.table-scroller-actions {
+    position: fixed;
+    left: 25px;
+    bottom: 45px;
+    z-index: 1;
+}
+@media (min-width: 768px) {
+    ::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f0f0f0;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #89a3a3;
+        border-radius: 10px;
+        border: 1px solid #f0f0f0;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #0e7a78;
+    }
+
+    .dark ::-webkit-scrollbar-track {
+        background: #1e1e1e;
+        border-radius: 10px;
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        background: #159d9b;
+        border-radius: 10px;
+        border: 1px solid #1e1e1e;
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: #1cb4b2;
+    }
+
+    @supports (-moz-appearance: none) {
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #159d9b #f0f0f0;
+        }
+
+        .dark, .dark * {
+            scrollbar-color: #159d9b #1e1e1e;
+        }
+    }
+}
+/* resources/css/rtl-scrollbar.css */
+[dir="rtl"] .rtl-scroll-fix {
+    direction: rtl; /* مهم */
+    scrollbar-gutter: stable both-edges;
+}
+
+@layer utilities {
+    /* Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+}
+
+.fi-main {
+    @apply max-w-full;
+}
+
+.fi-ta-ctn .py-4 {
+    @apply !py-[0.5rem];
+}
+
+.fi-header div:first-child {
+    @apply flex flex-row-reverse gap-x-3 items-center;
+}
+
+.fi-header div:nth-child(2) {
+    @apply !mt-5;
+}
+
+.fi-header div:first-child h1 {
+    @apply !text-2xl sm:text-2xl;
+}
+
+.fi-breadcrumbs {
+    @apply !mb-0;
+}
+
+.fi-page > section > div > div.auto-cols-fr {
+    @apply !gap-y-3;
+}
+
+.fi-global-search-results-ctn {
+    @apply top-11 max-w-[35rem];
+}
+
+.fi-page > section:first-child {
+    @apply !py-2 !gap-y-5;
+}
+
+.fi-global-search-results-ctn {
+    @apply !max-h-[40rem];
+}
+
+.fi-btn {
+    @apply !rounded;
+}
+
+.fi-btn:not(.icon-btn) {
+    @apply !px-[1.25rem] !py-[.175rem];
+}
+
+.icon-btn {
+    @apply !px-2 !py-1;
+}
+
+button.fi-btn-color-primary:not(.fi-btn-outlined),
+a.fi-btn-color-primary:not(.fi-btn-outlined) {
+    @apply bg-primary-500 hover:opacity-90 border-t border-t-primary-400 ring-1 ring-primary-600;
+}
+
+button.fi-btn-color-danger:not(.fi-btn-outlined),
+a.fi-btn-color-danger:not(.fi-btn-outlined) {
+    @apply bg-danger-500 hover:opacity-90 border-t border-t-danger-400 ring-1 ring-danger-600;
+}
+
+button.fi-btn-color-stone:not(.fi-btn-outlined),
+a.fi-btn-color-stone:not(.fi-btn-outlined) {
+    @apply text-white bg-stone-800 hover:opacity-90 border-t border-t-stone-600 ring-1 ring-stone-900;
+}
+
+button.fi-btn-color-info:not(.fi-btn-outlined),
+a.fi-btn-color-info:not(.fi-btn-outlined) {
+    @apply bg-blue-500 hover:opacity-90 border-t border-t-blue-400 ring-1 ring-blue-600;
+}
+
+button.fi-btn-color-success:not(.fi-btn-outlined),
+a.fi-btn-color-success:not(.fi-btn-outlined) {
+    @apply bg-green-500 hover:opacity-90 border-t border-t-green-400 ring-1 ring-green-600;
+}
+
+button.fi-btn-color-warning:not(.fi-btn-outlined),
+a.fi-btn-color-warning:not(.fi-btn-outlined) {
+    @apply bg-amber-500 hover:opacity-90 border-t border-t-amber-400 ring-1 ring-amber-600;
+}
+/* 
+.fi-wi-widget.fi-wi-chart > section {
+    @apply !bg-[#efb209] !text-white;
+} */
+.fi-sidebar--collapsed .fi-sidebar-item {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    margin-inline-start: 0 !important;
+}
+/* استایل‌های کاستوم برای صفحه چت با تم سبز فیروزه‌ای */
+
+/* دکمه‌های اصلی */
+.chat-primary-button {
+    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-teal-600 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-colors duration-200;
+}
+
+.chat-secondary-button {
+    @apply inline-flex items-center px-4 py-2 border border-teal-300 text-sm font-medium rounded-md text-teal-700 bg-white hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition-colors duration-200;
+}
+
+/* باج‌های وضعیت */
+.status-badge-open {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800;
+}
+
+.status-badge-closed {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800;
+}
+
+/* باج‌های موضوع */
+.topic-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-800;
+}
+
+/* حباب‌های پیام */
+.message-bubble-admin {
+    @apply px-4 py-3 rounded-lg bg-teal-500 text-white rounded-br-none shadow-sm;
+}
+
+.message-bubble-user {
+    @apply px-4 py-3 rounded-lg bg-gray-100 text-gray-900 rounded-bl-none shadow-sm;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    .status-badge-open {
+        @apply bg-yellow-800 text-yellow-100;
+    }
+    
+    .status-badge-closed {
+        @apply bg-green-800 text-green-100;
+    }
+    
+    .topic-badge {
+        @apply bg-teal-800 text-teal-100;
+    }
+    
+    .message-bubble-user {
+        @apply bg-gray-700 text-gray-100;
+    }
+}
+
+/* انیمیشن برای پیام‌های جدید */
+@keyframes messageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-slide-in {
+    animation: messageSlideIn 0.3s ease-out;
+}
+
+/* بهبود اسکرول بار */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-md;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-teal-400 rounded-md hover:bg-teal-500;
+}
+
+/* استایل‌های فرم */
+.chat-textarea {
+    @apply block w-full border-gray-300 rounded-md shadow-sm focus:border-teal-500 focus:ring-teal-500 sm:text-sm resize-none;
+}
+
+.chat-textarea:focus {
+    @apply border-teal-500 ring-2 ring-teal-500 ring-opacity-50;
+}
+
+/* استایل‌های هدر چت */
+.chat-header {
+    @apply bg-gradient-to-r from-teal-50 to-teal-100 border-b border-teal-200 px-6 py-4;
+}
+
+.chat-header h2 {
+    @apply text-lg font-semibold text-teal-800;
+}
+
+/* کارت اطلاعات چت */
+.chat-info-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6;
+}
+
+.chat-info-item h3 {
+    @apply text-sm font-medium text-gray-500 mb-1;
+}
+
+.chat-info-item p {
+    @apply text-sm text-gray-900;
+}
+
+/* ناحیه پیام‌ها */
+.messages-area {
+    @apply h-96 overflow-y-auto p-6 space-y-4 bg-gray-50;
+}
+
+/* متن خالی */
+.empty-state {
+    @apply text-center py-8;
+}
+
+.empty-state-icon {
+    @apply w-12 h-12 mx-auto mb-4 text-gray-400;
+}
+
+.empty-state-text {
+    @apply text-sm text-gray-500;
+}
+
+/* ناحیه ارسال پیام */
+.message-form-area {
+    @apply border-t border-gray-200 p-6 bg-white;
+}
+
+.message-form-container {
+    @apply flex space-x-4 rtl:space-x-reverse;
+}
+
+.message-input-container {
+    @apply flex-1;
+}
+
+.message-send-button {
+    @apply flex-shrink-0 flex items-end;
+}
+
+/* ریسپانسیو */
+@media (max-width: 640px) {
+    .chat-info-card {
+        @apply p-4;
+    }
+    
+    .messages-area {
+        @apply h-80 p-4;
+    }
+    
+    .message-form-area {
+        @apply p-4;
+    }
+    
+    .message-form-container {
+        @apply flex-col space-x-0 space-y-3;
+    }
+    
+    .message-send-button {
+        @apply items-start;
+    }
+}
+
+/* انیمیشن لودینگ */
+.loading-spinner {
+    @apply animate-spin rounded-full h-4 w-4 border-b-2 border-white;
+}
+
+/* استایل‌های اضافی برای Filament */
+.fi-page-heading {
+    @apply text-teal-800;
+}
+
+.fi-header-actions .fi-btn {
+    @apply bg-teal-600 border-teal-600 hover:bg-teal-700 hover:border-teal-700;
+}
+.custom-border{
+    border-top-right-radius: 5px;
+    border-top-left-radius: 5px;
+}
+
+/* استایل‌های اضافی برای تم فلت */
+.dashboard-stat-card {
+    position: relative;
+    border-color: var(--stat-border-light, rgba(15, 23, 42, 0.08)) !important;
+    background-image: linear-gradient(
+        135deg,
+        var(--stat-surface-light, rgba(255, 255, 255, 0.96)) 0%,
+        rgba(255, 255, 255, 0.95) 55%,
+        var(--stat-surface-light, rgba(248, 250, 252, 0.9)) 100%
+    );
+    backdrop-filter: blur(18px);
+    overflow: hidden;
+}
+
+.dashboard-stat-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, var(--stat-tint, rgba(20, 184, 166, 0.12)), transparent 65%);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.dashboard-stat-card::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 1.1rem;
+    border: 1px solid var(--stat-border-light, rgba(15, 23, 42, 0.08));
+    pointer-events: none;
+}
+
+[data-theme="dark"] .dashboard-stat-card,
+.dark .dashboard-stat-card {
+    border-left-color: var(--stat-accent-dark, var(--stat-accent)) !important;
+    border-color: var(--stat-border-dark, rgba(148, 163, 184, 0.24)) !important;
+    background-image: linear-gradient(
+        140deg,
+        rgba(5, 8, 22, 0.95) 5%,
+        var(--stat-surface-dark, rgba(11, 15, 28, 0.92)) 55%,
+        rgba(5, 8, 22, 0.95) 95%
+    ) !important;
+    box-shadow: 0 25px 55px rgba(2, 6, 23, 0.55);
+    color: #f8fafc !important;
+}
+
+[data-theme="dark"] .dashboard-stat-card::before,
+.dark .dashboard-stat-card::before {
+    background: radial-gradient(circle at 20% -10%, var(--stat-accent-dark, var(--stat-accent)), transparent 55%);
+    opacity: 0.35;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(15, 23, 42, 0.18) !important;
+}
+
+[data-theme="dark"] .dashboard-stat-card:hover,
+.dark .dashboard-stat-card:hover {
+    box-shadow: 0 25px 65px rgba(2, 6, 23, 0.7) !important;
+}
+
+/* استایل‌های آیکون‌ها */
+.dashboard-stat-card .fi-wi-stats-overview-stat-icon {
+    background: var(--stat-tint, rgba(20, 184, 166, 0.12));
+    color: var(--stat-accent, #14b8a6);
+    padding: 0.5rem;
+    border-radius: 0.9rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] .dashboard-stat-card .fi-wi-stats-overview-stat-icon,
+.dark .dashboard-stat-card .fi-wi-stats-overview-stat-icon {
+    background: rgba(15, 23, 42, 0.6);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.15);
+    color: var(--stat-accent-dark, var(--stat-accent)) !important;
+}
+
+/* استایل‌های متن */
+.dashboard-stat-card .fi-wi-stats-overview-stat-value {
+    font-weight: 700;
+    color: #0f172a;
+    font-size: 1.65rem;
+}
+
+[data-theme="dark"] .dashboard-stat-card .fi-wi-stats-overview-stat-value {
+    color: #f8fafc;
+}
+
+.dashboard-stat-card .fi-wi-stats-overview-stat-label {
+    font-weight: 600;
+    color: rgba(15, 23, 42, 0.7);
+    font-size: 0.95rem;
+}
+
+[data-theme="dark"] .dashboard-stat-card .fi-wi-stats-overview-stat-label {
+    color: rgba(226, 232, 240, 0.9);
+}
+
+.dashboard-stat-card .fi-wi-stats-overview-stat-description {
+    color: rgba(30, 41, 59, 0.8);
+    font-size: 0.82rem;
+}
+
+[data-theme="dark"] .dashboard-stat-card .fi-wi-stats-overview-stat-description {
+    color: rgba(148, 163, 184, 0.95);
+}
+@layer utilities {
+    .z-1 {
+        z-index: 1;
+    }
+}
+
+table.fi-ta-table th{
+    @apply sticky top-0 bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 z-1;
+}
+
+.fi-sidebar--collapsed .fi-sidebar-item {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    margin-inline-start: 0 !important;
+}
+
+.fi-sidebar-group {
+    border-radius: 8px;
+    border-style: solid;
+    border-width: 1px 4px 1px 1px;
+
+    /* رنگ‌های هم‌خانواده با 159d9b (teal/greenish blue) */
+    border-color: #ccfbf1;        /* سبزآبی خیلی روشن */
+    border-right-color: #159d9b;  /* رنگ اصلی شما */
+    background-color: #ffffff;    /* پس‌زمینه ملایم سفید */
+}
+
+.dark .fi-sidebar-group {
+    border-color: #0f766e;        /* سبزآبی تیره‌تر */
+    border-right-color: #2dd4bf;  /* سبزآبی روشن‌تر */
+    background-color: #042f2e;    /* پس‌زمینه تیره نزدیک به طیف */
+}
+

@@ -1,0 +1,12 @@
+export { default as Introductions } from './Introductions';
+export { default as Informations } from './Informations';
+export { default as Spaces } from './Spaces';
+export { default as Rooms } from './Rooms';
+export { default as Facilities } from './Facilities';
+export { default as Rules } from './Rules';
+export { default as MoreAccommodations } from './MoreAccommodations';
+export { default as Features } from './Features';
+export { default as AboutHost } from './AboutHost';
+export { default as AccomComments } from './AccomComments';
+export { default as AccomCalendar } from './AccomCalendar';
+export { default as CancellationPolicy } from './CancellationPolicy';

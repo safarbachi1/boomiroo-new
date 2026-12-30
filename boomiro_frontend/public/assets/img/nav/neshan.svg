@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="neshan-shield">
+      <path d="M32 2.5C19.2 2.5 10 10 10 10v23.5c0 16.2 17.5 27.8 22 29.5 4.5-1.7 22-13.3 22-29.5V10S44.8 2.5 32 2.5z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#neshan-shield)">
+    <rect width="64" height="32" fill="#E31C23"/>
+    <rect y="32" width="64" height="32" fill="#1B2A6B"/>
+  </g>
+  <path d="M32 2.5C19.2 2.5 10 10 10 10v23.5c0 16.2 17.5 27.8 22 29.5 4.5-1.7 22-13.3 22-29.5V10S44.8 2.5 32 2.5z" stroke="#fff" stroke-width="2.5" fill="none"/>
+  <circle cx="32" cy="30" r="15" fill="#fff"/>
+  <circle cx="32" cy="30" r="9.5" fill="#2E9B57"/>
+  <circle cx="32" cy="30" r="9.5" fill="none" stroke="#2E9B57" stroke-width="3" stroke-dasharray="2.2 2.6" stroke-linecap="round"/>
+</svg>

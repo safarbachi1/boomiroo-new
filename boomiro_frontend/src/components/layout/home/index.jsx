@@ -1,0 +1,10 @@
+export { default as NewestTours } from './NewestTours';
+export { default as NewestAnnouncements } from './NewestAnnouncements';
+export { default as QuickAccess } from './QuickAccess';
+export { default as Zones } from './Zones';
+export { default as Accommodations } from './Accommodations';
+export { default as Statistics } from './Statistics';
+export { default as AccommodationOffers } from './AccommodationOffers';
+export { default as QuickReserve } from './QuickReserve';
+export { default as SubscribersComments } from './SubscribersComments';
+export { default as HomeDiscounts } from "./HomeDiscounts";
