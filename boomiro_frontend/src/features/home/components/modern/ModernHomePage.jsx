@@ -457,22 +457,60 @@ export default function ModernHomePage({
 
         {/* Amazing Discounts */}
         {homeInfoData?.amazing_discounts?.length > 0 ? (
-          <section id="discounts-sec" className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-            <div className="rounded-[2rem] bg-gradient-to-l from-[#C4841D] via-[#D99B26] to-[#E5A229] p-5 shadow-[0_14px_34px_-10px_rgba(217,155,38,0.42)] sm:p-6">
+          {/* Amazing Discounts — Full-width Soft Yellow with Persian Eslimi SVG Pattern */}
+          <section
+            id="discounts-sec"
+            className="relative my-6 overflow-hidden bg-gradient-to-l from-[#FFF1B8] via-[#FFEA9E] to-[#FFE07D] py-8 sm:py-9"
+          >
+            {/* Traditional Persian Eslimi (arabesque vine & toranj) SVG pattern */}
+            <svg
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="boomiro-eslimi-tile"
+                  width="120"
+                  height="120"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <g fill="none" stroke="#92400E" strokeWidth="1.25" strokeLinecap="round">
+                    {/* Flowing arabesque vine curves */}
+                    <path d="M0 60 C20 20, 40 20, 60 60 C80 100, 100 100, 120 60" />
+                    <path d="M0 60 C20 100, 40 100, 60 60 C80 20, 100 20, 120 60" />
+                    <path d="M60 0 C20 20, 20 40, 60 60 C100 80, 100 100, 60 120" />
+                    <path d="M60 0 C100 20, 100 40, 60 60 C20 80, 20 100, 60 120" />
+                    {/* Central Toranj medallion */}
+                    <path d="M60 40 C68 48, 72 54, 72 60 C72 66, 68 72, 60 80 C52 72, 48 66, 48 60 C48 54, 52 48, 60 40 Z" />
+                    <path d="M40 60 C48 52, 54 48, 60 48 C66 48, 72 52, 80 60 C72 68, 66 72, 60 72 C54 72, 48 68, 40 60 Z" />
+                    <circle cx="60" cy="60" r="5" />
+                    {/* Corner Eslimi buds */}
+                    <path d="M0 0 C12 2, 18 8, 20 20 C8 18, 2 12, 0 0 Z" />
+                    <path d="M120 0 C108 2, 102 8, 100 20 C112 18, 118 12, 120 0 Z" />
+                    <path d="M0 120 C12 118, 18 112, 20 100 C8 102, 2 108, 0 120 Z" />
+                    <path d="M120 120 C108 118, 102 112, 100 100 C112 102, 118 108, 120 120 Z" />
+                  </g>
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#boomiro-eslimi-tile)" />
+            </svg>
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <ModernCarousel
-                dark
                 header={
                   <div className="text-[#062122]">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#062122] px-2.5 py-0.5 text-[10px] font-black text-[#F0B849]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#062122] px-2.5 py-0.5 text-[10px] font-black text-[#FDE68A]">
                       <Flame className="h-3 w-3" /> فرصت ویژه
                     </span>
-                    <h2 className="mt-1 text-xl font-black sm:text-2xl">تخفیف‌های سفرانگیز</h2>
+                    <h2 className="mt-1.5 text-xl font-black text-[#062122] sm:text-2xl">
+                      تخفیف‌های سفرانگیز
+                    </h2>
                   </div>
                 }
                 action={
                   <Link
                     href="/accommodations"
-                    className="ml-1 rounded-xl bg-[#062122] px-3.5 py-1.5 text-[11px] font-black text-white transition hover:bg-[#0F3D3E]"
+                    className="ml-1 rounded-xl bg-[#062122] px-3.5 py-1.5 text-[11px] font-black text-white shadow-sm transition hover:bg-[#0F3D3E]"
                   >
                     مشاهده همه ←
                   </Link>
