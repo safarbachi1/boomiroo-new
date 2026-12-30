@@ -19,6 +19,7 @@ use App\Http\Controllers\API\BoombaanReservationController;
 use App\Http\Controllers\API\TourReservationController;
 use App\Http\Controllers\API\AboutUsController;
 use App\Http\Controllers\API\BlogController;
+use App\Http\Controllers\API\SmartSearchController;
 use App\Http\Controllers\API\ReviewController;
 use App\Http\Controllers\API\FavoriteController;
 use App\Http\Controllers\API\FaqController;
@@ -359,6 +360,7 @@ Route::get('/footer', [HomeController::class, 'getFooterData']);
 
 Route::prefix('accommodations')->group(function () {
     Route::post('/search', [AccommodationController::class, 'searchAccommodations']);
+    Route::get('/smart-search', [SmartSearchController::class, 'search']);
     Route::get('/filters', [AccommodationController::class, 'accommodationFilters']);
     Route::get('/home-search', [AccommodationController::class, 'homeSearchData']);
     Route::get('/', [AccommodationController::class, 'index']);
