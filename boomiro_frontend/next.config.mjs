@@ -98,7 +98,7 @@ export default {
               "connect-src 'self' https://panel.boomiro.com http://panel.boomiro.com https://cdn.mu.chat https://*.mu.chat https://survey.porsline.ir https://cdn.yektanet.com https://*.yektanet.com",
 
               // iframe Ø§Ø¬Ø§Ø²Ù‡ Ù¾Ø±Ø³â€ŒÙ„Ø§ÛŒÙ†
-              "frame-src 'self' https://survey.porsline.ir https://widget.mu.chat https://*.mu.chat",
+              "frame-src 'self' https://survey.porsline.ir https://widget.mu.chat https://*.mu.chat https://cdn.yektanet.com https://*.yektanet.com",
 
               // Ø§Ø¬Ø§Ø²Ù‡ Ù†Ù…Ø§ÛŒØ´ iframe Ø¯Ø± Ø³Ø§ÛŒØª Ø®ÙˆØ¯ØªØ§Ù†
               "frame-ancestors 'self'",
