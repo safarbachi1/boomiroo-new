@@ -537,28 +537,46 @@ export default function ModernHomePage({
           </section>
         ) : null}
 
-        {/* Latest Tours */}
+        {/* Latest Tours — Turquoise Green with Traditional Iranian Geometric Pattern */}
         {homeInfoData?.latest_tours?.length > 0 ? (
-          <section id="tours-sec" className="my-6 bg-[#062122] py-9 text-white">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <section
+            id="tours-sec"
+            className="relative my-6 overflow-hidden bg-gradient-to-l from-[#0C8380] via-[#14A39F] to-[#0E8E8B] py-10 text-white"
+          >
+            {/* Traditional Persian geometric SVG pattern overlay */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.14]"
+              style={{
+                backgroundImage: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1.15'%3E%3Cpath d='M44 6 L54 20 L70 18 L68 34 L82 44 L68 54 L70 70 L54 68 L44 82 L34 68 L18 70 L20 54 L6 44 L20 34 L18 18 L34 20 Z'/%3E%3Ccircle cx='44' cy='44' r='9'/%3E%3Cpath d='M44 31 L57 44 L44 57 L31 44 Z'/%3E%3Cpath d='M0 0 L18 18 M88 0 L70 18 M0 88 L18 70 M88 88 L70 70'/%3E%3Cpath d='M44 0 L44 6 M44 82 L44 88 M0 44 L6 44 M82 44 L88 44'/%3E%3Cpath d='M0 16 L16 0 M72 0 L88 16 M0 72 L16 88 M72 88 L88 72'/%3E%3C/g%3E%3C/svg%3E"),
+                backgroundSize: '88px 88px',
+                backgroundRepeat: 'repeat',
+              }}
+            />
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <ModernCarousel
                 dark
                 header={
                   <div>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-[#F0B849]/40 bg-[#D99B26]/20 px-2.5 py-0.5 text-[10px] font-black text-[#F0B849]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2.5 py-0.5 text-[10px] font-black text-white backdrop-blur-sm">
                       <Compass className="h-3 w-3" /> همراه با لیدر محلی و بیمه سفر
                     </span>
-                    <h2 className="mt-1 text-xl font-black sm:text-2xl">جدیدترین تورهای بومیرو</h2>
+                    <h2 className="mt-1.5 text-xl font-black text-white drop-shadow-sm sm:text-2xl">
+                      جدیدترین تورهای بومیرو
+                    </h2>
                   </div>
                 }
                 action={
-                  <Link href="/tours" className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-[#F0B849] hover:text-white">
+                  <Link
+                    href="/tours"
+                    className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-white/95 transition hover:text-[#FFE082]"
+                  >
                     مشاهده همه تورها <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
                 }
               >
                 {homeInfoData.latest_tours.map((t) => (
-                  <ModernTourCard key={t.id} item={t} dark />
+                  <ModernTourCard key={t.id} item={t} />
                 ))}
               </ModernCarousel>
             </div>
