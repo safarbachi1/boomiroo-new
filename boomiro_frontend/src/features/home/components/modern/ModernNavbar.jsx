@@ -56,6 +56,7 @@ export default function ModernNavbar({ hasBanner = false }) {
   const router = useRouter();
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchLoading, setSearchLoading] = useState(false);
@@ -303,11 +304,22 @@ export default function ModernNavbar({ hasBanner = false }) {
     },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setIsScrolled((window.scrollY || 0) > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <>
       <header
-        className={`fixed inset-x-0 z-50 border-b border-white/10 bg-[#0B2627]/95 backdrop-blur-xl ${
+        className={`fixed inset-x-0 z-50 transition-all duration-300 ${
           hasBanner ? 'top-[60px]' : 'top-0'
+        } ${
+          isScrolled
+            ? 'border-b border-white/15 bg-[#0B2627]/55 shadow-[0_8px_30px_rgba(6,33,34,0.16)] backdrop-blur-xl'
+            : 'border-b border-transparent bg-gradient-to-b from-[#062122]/35 via-[#062122]/15 to-transparent backdrop-blur-[4px]'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">

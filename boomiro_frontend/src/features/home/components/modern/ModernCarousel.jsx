@@ -139,14 +139,14 @@ export default function ModernCarousel({
           {endCard ? (
             <Link
               href={endCard.href || '/accommodations'}
-              className={`group/end relative shrink-0 snap-start self-stretch overflow-hidden rounded-3xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5 min-h-[156px] ${endCardWidthClass}`}
+              className={`group/end relative shrink-0 snap-start self-stretch overflow-hidden rounded-3xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5 min-h-[120px] ${endCardWidthClass}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={endCard.image || '/assets/img/hero/hero-1.jpg'}
                 alt={endCard.title || 'مشاهده همه'}
                 loading="lazy"
-                className="h-full w-full scale-110 object-cover blur-[3px] transition-transform duration-500 group-hover/end:scale-115"
+                className="absolute inset-0 h-full w-full scale-110 object-cover blur-[3px] transition-transform duration-500 group-hover/end:scale-115"
               />
               <div className="absolute inset-0 bg-[#062122]/55 transition-colors duration-200 group-hover/end:bg-[#062122]/45" />
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center">
