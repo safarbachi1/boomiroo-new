@@ -4,13 +4,9 @@ import {
   AccommodationsLandingContent,
   AccommodationsLandingFilters,
 } from '@/components/layout/accommodations-landing';
-import { Suspense } from 'react';
-import { CustomSkeleton, HomeLoading, SpinLoading } from '@/components/ui/loading';
 import { buildFilters } from '@/lib/client/filters';
 import { getAccommodations } from '../../../../lib/server/actions/accommodations';
-import { AccommodationsLandingSkeleton } from '@/components/ui/loading/skeleton';
 import { getBanner } from '@/lib/server/actions/general';
-import { Skeleton } from '@/components/ui/shadcn/skeleton';
 import { generateAccommodationsMetadata } from '@/lib/seo/metadata';
 
 export async function generateMetadata({ searchParams }) {
@@ -21,18 +17,21 @@ export async function generateMetadata({ searchParams }) {
   return generateAccommodationsMetadata({ province, city, filters: params });
 }
 
+// Simple in-process TTL cache for slow read-only metadata endpoints (faqs, filters, last-minute)
+const metaCache = globalThis.__boomiroAccomMetaCache || (globalThis.__boomiroAccomMetaCache = new Map());
+async function cachedGet(key, ttlMs, fetcher) {
+  const now = Date.now();
+  const hit = metaCache.get(key);
+  if (hit && hit.exp > now) return hit.val;
+  const val = await fetcher();
+  if (val !== undefined && val !== null) {
+    metaCache.set(key, { val, exp: now + ttlMs });
+  }
+  return val;
+}
+
 async function AccommodationsPage({ searchParams }) {
   searchParams = await searchParams;
-  let accommodations = [];
-  let faqs = [];
-  let lastMinuteDiscounts = [];
-  let filtersData = [];
-  let banners = [];
-
-  const { bannerRes, bannerErr } = await getBanner('accommodation', 'landing');
-  if (bannerRes) {
-    banners = bannerRes;
-  }
 
   const keyMap = {
     rooms: 'rooms',
@@ -46,48 +45,36 @@ async function AccommodationsPage({ searchParams }) {
   };
 
   const filters = buildFilters(searchParams, keyMap);
-  const { accomRes, accomErr } = await getAccommodations(filters);
 
-  if (accomRes) {
-    accommodations = accomRes;
-  }
+  // Fire ALL 5 API requests in parallel instead of a slow sequential waterfall!
+  const [bannerResult, accomResult, faqsResult, lastMinuteResult, filtersResult] =
+    await Promise.allSettled([
+      cachedGet('banner:accommodation:landing', 300_000, async () => {
+        const { bannerRes } = await getBanner('accommodation', 'landing');
+        return bannerRes || [];
+      }),
+      getAccommodations(filters),
+      cachedGet('faqs:accommodation', 600_000, async () => {
+        const response = await http({ url: '/faqs?page=accommodation', method: 'GET' });
+        return response?.data || [];
+      }),
+      cachedGet('last-minute-discounts', 120_000, async () => {
+        const response = await http({ url: '/last-minute-discounts', method: 'GET' });
+        return response?.data || [];
+      }),
+      cachedGet('accommodations:filters', 600_000, async () => {
+        const response = await http({ url: '/accommodations/filters', method: 'GET' });
+        return response?.data || [];
+      }),
+    ]);
 
-  try {
-    const response = await http({
-      url: `/faqs?page=accommodation`,
-      method: 'GET',
-    });
-    if (response.data) {
-      faqs = response.data;
-    }
-  } catch (err) {
-    console.error('Error fetching FAQ :', err);
-  }
-
-  try {
-    const response = await http({
-      url: '/last-minute-discounts',
-      method: 'GET',
-    });
-    if (response.data) {
-      lastMinuteDiscounts = response.data;
-    }
-  } catch (err) {
-    console.error('Error fetching last minutes discounts :', err);
-  }
-
-  try {
-    const response = await http({
-      url: '/accommodations/filters',
-      method: 'GET',
-    });
-    if (response.data) {
-      filtersData = response.data;
-    }
-  } catch (err) {
-    console.error('Error Fetching Filters Data :', err);
-  }
-  // console.log('accommodations :', accommodations);
+  const banners = bannerResult.status === 'fulfilled' ? bannerResult.value || [] : [];
+  const accommodations =
+    accomResult.status === 'fulfilled' ? accomResult.value?.accomRes || [] : [];
+  const faqs = faqsResult.status === 'fulfilled' ? faqsResult.value || [] : [];
+  const lastMinuteDiscounts =
+    lastMinuteResult.status === 'fulfilled' ? lastMinuteResult.value || [] : [];
+  const filtersData = filtersResult.status === 'fulfilled' ? filtersResult.value || [] : [];
 
   return (
     <>
