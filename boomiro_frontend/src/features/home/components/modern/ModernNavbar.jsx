@@ -318,8 +318,8 @@ export default function ModernNavbar({ hasBanner = false }) {
           hasBanner ? 'top-[60px]' : 'top-0'
         } ${
           isScrolled
-            ? 'border-b border-white/15 bg-[#0B2627]/55 shadow-[0_8px_30px_rgba(6,33,34,0.16)] backdrop-blur-xl'
-            : 'border-b border-transparent bg-gradient-to-b from-[#062122]/35 via-[#062122]/15 to-transparent backdrop-blur-[4px]'
+            ? 'border-b border-white/20 bg-[#062122]/30 shadow-[0_8px_28px_rgba(6,33,34,0.12)] backdrop-blur-2xl'
+            : 'border-b border-transparent bg-transparent backdrop-blur-[2px]'
         }`}
       >
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">

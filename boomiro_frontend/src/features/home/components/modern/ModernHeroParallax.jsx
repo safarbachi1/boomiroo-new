@@ -41,7 +41,7 @@ export default function ModernHeroParallax({ imageSrc, children }) {
           setSearchFocused(false);
         }
       }}
-      className={`sticky top-0 w-full bg-[#0A3433] pt-24 pb-14 sm:pt-28 sm:pb-16 ${
+      className={`sticky top-0 w-full bg-[#0A3433] pt-32 pb-20 sm:pt-40 sm:pb-24 ${
         searchFocused ? 'z-[25]' : 'z-[5]'
       }`}
     >
