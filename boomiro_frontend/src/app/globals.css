@@ -3021,3 +3021,16 @@
 .blog-prose strong {
   font-weight: 700;
 }
+
+/* MuChat floating launcher stacked cleanly 12px above ScrollToTopButton */
+#muchat-loader-bubble-holder {
+  right: 16px !important;
+  left: auto !important;
+  bottom: 164px !important;
+}
+
+@media (min-width: 1024px) {
+  #muchat-loader-bubble-holder {
+    bottom: 88px !important;
+  }
+}
