@@ -776,7 +776,7 @@ export default function ModernHomePage({
                 href: '/blog',
                 title: 'مجله گردشگری بومیرو',
                 buttonLabel: 'همه مطالب',
-                image: ensureHttps(homeInfoData.latest_posts[0]?.thumbnail || homeInfoData.latest_posts[0]?.image || '') || hero.desktop,
+                image: ensureHttps(homeInfoData.latest_posts[0]?.cover_photo_url || homeInfoData.latest_posts[0]?.cover_photo_path || '') || FALLBACK_HERO,
                 heightClass: 'h-[156px]',
               }}
               header={
@@ -794,7 +794,7 @@ export default function ModernHomePage({
               }
             >
               {homeInfoData.latest_posts.map((p) => (
-                <Link key={p.id || p.slug} href={`/blog/${p.slug}`} className="group flex h-full w-[270px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-[#E7E5E4] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <Link key={p.id || p.slug} href={`/blog/${p.slug}`} className="group flex h-[272px] w-[270px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border border-[#E7E5E4] bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                   <div>
                     <div className="h-36 w-full overflow-hidden bg-[#0F3D3E]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -807,7 +807,7 @@ export default function ModernHomePage({
                     </div>
                     <div className="space-y-1 p-3">
                       <span className="text-[10px] font-extrabold text-[#C4841D]">{p.published_at_shamsi || 'مجله بومیرو'}</span>
-                      <h3 className="line-clamp-2 text-xs leading-5 font-black text-[#0F172A]">{p.title}</h3>
+                      <h3 className="line-clamp-2 h-10 text-xs leading-5 font-black text-[#0F172A]">{p.title}</h3>
                     </div>
                   </div>
                   <div className="inline-flex items-center gap-1 px-3 pb-3 text-[11px] font-extrabold text-[#146356]">

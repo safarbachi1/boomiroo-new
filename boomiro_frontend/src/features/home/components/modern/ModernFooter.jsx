@@ -101,7 +101,7 @@ export default function ModernFooter() {
   };
 
   return (
-    <footer className="relative mt-6 w-full border-t border-[#E5E7EB] bg-[#F1F1F1] text-[#2D3748]">
+    <footer className="relative z-[10] mt-0 w-full border-t border-[#E5E7EB] bg-[#F1F1F1] text-[#2D3748]">
       <div className="mx-auto max-w-7xl px-4 pt-5 pb-4 sm:px-6 lg:px-8">
         {/* Top Row — Compact responsive 4-column grid */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:items-start lg:gap-4">

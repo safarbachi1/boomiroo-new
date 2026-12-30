@@ -38,7 +38,6 @@ export default function ModernCarousel({
     el.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
 
-    // Also update after layout/images settle
     const timer = window.setTimeout(updateScrollState, 350);
 
     return () => {
@@ -79,8 +78,8 @@ export default function ModernCarousel({
   };
 
   const arrowSurface = dark
-    ? 'bg-white/95 text-[#062122] shadow-[0_6px_20px_rgba(0,0,0,0.22)] hover:bg-white'
-    : 'bg-[#F5F5F5]/95 text-[#1F2937] shadow-[0_6px_20px_rgba(15,23,42,0.16)] border border-[#E5E7EB]/80 hover:bg-white';
+    ? 'bg-white/95 text-[#062122] shadow-[0_6px_18px_rgba(0,0,0,0.20)] hover:bg-white'
+    : 'bg-[#F5F5F5]/95 text-[#1F2937] shadow-[0_6px_18px_rgba(15,23,42,0.14)] border border-[#E5E7EB] hover:bg-white';
 
   const endCardHeightClass = endCard?.heightClass || 'h-[168px]';
   const endCardWidthClass = endCard?.widthClass || 'w-[260px] sm:w-[274px]';
@@ -93,15 +92,15 @@ export default function ModernCarousel({
         {action ? <div className="flex shrink-0 items-center">{action}</div> : null}
       </div>
 
-      {/* Card Row Wrapper — hover arrows appear on sides and slide inward (Jajiga UX) */}
-      <div className="group/carousel relative">
-        {/* Right edge button (Previous in RTL) */}
+      {/* Card Row Wrapper — arrows sit in dedicated side gutters OUTSIDE the cards (never over images!) */}
+      <div className="group/carousel relative md:px-12">
+        {/* Right edge button (Previous in RTL) — outside card track */}
         <button
           type="button"
           onClick={() => scrollByDir(1)}
           disabled={!canPrev}
           aria-label="قبلی"
-          className={`pointer-events-none absolute top-1/2 -right-3 z-20 hidden h-[38px] w-[38px] -translate-y-1/2 translate-x-4 items-center justify-center rounded-full opacity-0 transition-all duration-200 ease-out sm:inline-flex ${arrowSurface} ${
+          className={`pointer-events-none absolute top-1/2 right-0.5 z-20 hidden h-[38px] w-[38px] -translate-y-1/2 translate-x-3 items-center justify-center rounded-full opacity-0 transition-all duration-200 ease-out md:inline-flex ${arrowSurface} ${
             canPrev
               ? 'cursor-pointer group-hover/carousel:pointer-events-auto group-hover/carousel:translate-x-0 group-hover/carousel:opacity-100'
               : 'cursor-not-allowed group-hover/carousel:translate-x-0 group-hover/carousel:opacity-40'
@@ -110,13 +109,13 @@ export default function ModernCarousel({
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        {/* Left edge button (Next in RTL) */}
+        {/* Left edge button (Next in RTL) — outside card track */}
         <button
           type="button"
           onClick={() => scrollByDir(-1)}
           disabled={!canNext}
           aria-label="بعدی"
-          className={`pointer-events-none absolute top-1/2 -left-3 z-20 hidden h-[38px] w-[38px] -translate-y-1/2 -translate-x-4 items-center justify-center rounded-full opacity-0 transition-all duration-200 ease-out sm:inline-flex ${arrowSurface} ${
+          className={`pointer-events-none absolute top-1/2 left-0.5 z-20 hidden h-[38px] w-[38px] -translate-y-1/2 -translate-x-3 items-center justify-center rounded-full opacity-0 transition-all duration-200 ease-out md:inline-flex ${arrowSurface} ${
             canNext
               ? 'cursor-pointer group-hover/carousel:pointer-events-auto group-hover/carousel:translate-x-0 group-hover/carousel:opacity-100'
               : 'cursor-not-allowed group-hover/carousel:translate-x-0 group-hover/carousel:opacity-40'
@@ -132,12 +131,12 @@ export default function ModernCarousel({
           onMouseMove={onMouseMove}
           onMouseUp={stopDrag}
           onMouseLeave={stopDrag}
-          className="modern-h-scroll flex cursor-grab flex-nowrap gap-3.5 overflow-x-auto pb-1.5 active:cursor-grabbing"
+          className="modern-h-scroll flex cursor-grab flex-nowrap items-stretch gap-3.5 overflow-x-auto pb-1.5 active:cursor-grabbing"
           style={{ scrollSnapType: 'x mandatory', scrollbarWidth: 'none' }}
         >
           {children}
 
-          {/* Special End-of-Carousel Card (blurred image + centered title + yellow pill CTA) */}
+          {/* Special End-of-Carousel Card (blurred image + centered title + golden pill CTA) */}
           {endCard ? (
             <Link
               href={endCard.href || '/accommodations'}
