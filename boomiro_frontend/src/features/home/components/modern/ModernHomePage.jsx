@@ -4,6 +4,7 @@ import PromoBanner from '@/components/ui/banner/PromoBanner';
 import { Searchbar } from '@/components/ui/searchbar';
 import HeroImagePreload from '../HeroImagePreload';
 import ModernCarousel from './ModernCarousel';
+import ModernHeroParallax from './ModernHeroParallax';
 import ModernHostCalculator from './ModernHostCalculator';
 import ModernFooter from './ModernFooter';
 import {
@@ -257,30 +258,8 @@ export default function ModernHomePage({
 
       <ModernNavbar hasBanner={hasBanner} />
 
-      <main className="w-full overflow-x-hidden">
-        {/* Vibrant Luminous Cinematic Hero */}
-        <section className="relative overflow-hidden bg-[#0A3433] pt-24 pb-10 sm:pt-28 sm:pb-12">
-          <div className="absolute inset-0 z-0 overflow-hidden">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={hero.desktop}
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              className="modern-ken-burns h-full w-full object-cover object-center opacity-85"
-            />
-            {/* Balanced rich gradient — keeps forest bright & vivid while text stays super crisp */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#062122]/75 via-[#0F3D3E]/30 to-[#062122]/85" />
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(600px circle at 20% 25%, rgba(240,184,73,0.22), transparent 65%), radial-gradient(500px circle at 82% 72%, rgba(21,157,155,0.28), transparent 60%)',
-              }}
-            />
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <main className="w-full overflow-x-clip">
+        <ModernHeroParallax imageSrc={hero.desktop}>
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#F0B849]/40 bg-[#062122]/55 px-4 py-1 text-xs font-bold text-white shadow-lg backdrop-blur-md">
               <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
               <span>
@@ -344,11 +323,11 @@ export default function ModernHomePage({
                 );
               })}
             </div>
-          </div>
-        </section>
+        </ModernHeroParallax>
 
+        <div className="relative z-[10] -mt-6 rounded-t-[24px] bg-[#FAF8F5] shadow-[0_-14px_40px_rgba(6,33,34,0.18)] sm:-mt-8 sm:rounded-t-[30px]">
         {/* Compact Sticky Quick Nav */}
-        <section className="sticky top-[72px] z-30 border-b border-[#E7E5E4] bg-white/95 shadow-sm backdrop-blur-md">
+        <section className="sticky top-[68px] z-30 rounded-t-[24px] border-b border-[#E7E5E4] bg-white/95 shadow-sm backdrop-blur-md sm:rounded-t-[30px]">
           <div className="modern-h-scroll mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
             {quickNav.map((item) => {
               const IconComp = item.icon;
@@ -404,6 +383,14 @@ export default function ModernHomePage({
           <section className="mx-auto max-w-7xl px-4 pt-4 pb-5 sm:px-6 lg:px-8">
             <ModernCarousel
               scrollStep={240}
+              endCard={{
+                href: '/accommodations',
+                title: 'همه مقاصد ایران',
+                buttonLabel: 'مشاهده همه',
+                image: photoPool[0] || hero.desktop,
+                heightClass: 'h-[156px]',
+                widthClass: 'w-[200px] sm:w-[220px]',
+              }}
               header={
                 <div>
                   <span className="text-[11px] font-extrabold text-[#C4841D]">
@@ -496,6 +483,13 @@ export default function ModernHomePage({
             </svg>
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <ModernCarousel
+                endCard={{
+                  href: '/accommodations',
+                  title: 'تخفیف‌های سفرانگیز',
+                  buttonLabel: 'مشاهده همه',
+                  image: ensureHttps(homeInfoData.amazing_discounts[0]?.main_image?.url || homeInfoData.amazing_discounts[0]?.main_image || '') || hero.desktop,
+                  heightClass: 'h-[168px]',
+                }}
                 header={
                   <div className="text-[#062122]">
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#062122] px-2.5 py-0.5 text-[10px] font-black text-[#FDE68A]">
@@ -527,6 +521,13 @@ export default function ModernHomePage({
         {homeInfoData?.north_accommodations?.length > 0 ? (
           <section id="north-sec" className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
             <ModernCarousel
+              endCard={{
+                href: '/accommodations?text=' + encodeURIComponent('شمال'),
+                title: 'اقامتگاه‌های شمال',
+                buttonLabel: 'مشاهده همه',
+                image: ensureHttps(homeInfoData.north_accommodations[0]?.main_image?.url || homeInfoData.north_accommodations[0]?.main_image || '') || hero.desktop,
+                heightClass: 'h-[168px]',
+              }}
               header={
                 <div>
                   <span className="text-[11px] font-extrabold text-[#146356]">
@@ -555,6 +556,13 @@ export default function ModernHomePage({
           <section id="instant-sec" className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <div className="rounded-[2rem] border border-[#0F3D3E]/15 bg-[#E6F4F1] p-5 sm:p-6">
               <ModernCarousel
+                endCard={{
+                  href: '/accommodations',
+                  title: 'رزرو فوری',
+                  buttonLabel: 'مشاهده همه',
+                  image: ensureHttps(homeInfoData.instant_bookings[0]?.main_image?.url || homeInfoData.instant_bookings[0]?.main_image || '') || hero.desktop,
+                  heightClass: 'h-[168px]',
+                }}
                 header={
                   <div>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[#0F3D3E] px-2.5 py-0.5 text-[10px] font-black text-[#F0B849]">
@@ -608,6 +616,13 @@ export default function ModernHomePage({
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <ModernCarousel
                 dark
+                endCard={{
+                  href: '/tours',
+                  title: 'جدیدترین تورها',
+                  buttonLabel: 'مشاهده همه تورها',
+                  image: ensureHttps(homeInfoData.latest_tours[0]?.main_image?.url || homeInfoData.latest_tours[0]?.main_image || '') || hero.desktop,
+                  heightClass: 'h-[144px]',
+                }}
                 header={
                   <div>
                     <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-2.5 py-0.5 text-[10px] font-black text-white backdrop-blur-sm">
@@ -639,6 +654,13 @@ export default function ModernHomePage({
         {homeInfoData?.south_accommodations?.length > 0 ? (
           <section id="south-sec" className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <ModernCarousel
+              endCard={{
+                href: '/accommodations?text=' + encodeURIComponent('جنوب'),
+                title: 'اقامتگاه‌های جنوب',
+                buttonLabel: 'مشاهده همه',
+                image: ensureHttps(homeInfoData.south_accommodations[0]?.main_image?.url || homeInfoData.south_accommodations[0]?.main_image || '') || hero.desktop,
+                heightClass: 'h-[168px]',
+              }}
               header={
                 <div>
                   <span className="text-[11px] font-extrabold text-[#C4841D]">
@@ -685,6 +707,13 @@ export default function ModernHomePage({
         {homeInfoData?.featured_tours?.length > 0 ? (
           <section id="featured-sec" className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
             <ModernCarousel
+              endCard={{
+                href: '/tours',
+                title: 'تورهای منتخب بومیرو',
+                buttonLabel: 'مشاهده همه تورها',
+                image: ensureHttps(homeInfoData.featured_tours[0]?.main_image?.url || homeInfoData.featured_tours[0]?.main_image || '') || hero.desktop,
+                heightClass: 'h-[144px]',
+              }}
               header={
                 <div>
                   <span className="text-[11px] font-extrabold text-[#146356]">منتخب تیم بومیرو</span>
@@ -743,6 +772,13 @@ export default function ModernHomePage({
 
           {homeInfoData?.latest_posts?.length > 0 ? (
             <ModernCarousel
+              endCard={{
+                href: '/blog',
+                title: 'مجله گردشگری بومیرو',
+                buttonLabel: 'همه مطالب',
+                image: ensureHttps(homeInfoData.latest_posts[0]?.thumbnail || homeInfoData.latest_posts[0]?.image || '') || hero.desktop,
+                heightClass: 'h-[156px]',
+              }}
               header={
                 <div>
                   <span className="text-[11px] font-extrabold text-[#146356]">الهام برای سفر بعدی</span>
@@ -782,6 +818,7 @@ export default function ModernHomePage({
             </ModernCarousel>
           ) : null}
         </section>
+        </div>
       </main>
 
       <ModernFooter prefetchedData={footerLinks} />
