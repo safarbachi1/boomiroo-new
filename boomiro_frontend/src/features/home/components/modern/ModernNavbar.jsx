@@ -78,25 +78,13 @@ export default function ModernNavbar({ hasBanner = false }) {
 
             <Link href="/" className="group flex items-center gap-2 text-right">
               <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-[#F0B849]/55 bg-gradient-to-br from-[#146356] to-[#062122] shadow-md transition-transform group-hover:scale-105">
-                <svg className="h-6 w-6" viewBox="0 0 36 36" fill="none">
-                  <path
-                    d="M18 32C18 32 7 23.5 7 14.2C7 9.6 10.6 6.2 14.8 6.2C16.7 6.2 17.6 7.2 18 8C18.4 7.2 19.3 6.2 21.2 6.2C25.4 6.2 29 9.6 29 14.2C29 23.5 18 32 18 32Z"
-                    fill="#146356"
-                    fillOpacity="0.65"
-                    stroke="#F0B849"
-                    strokeWidth="2.2"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M18 11.5C20.8 11.5 22.8 13.5 22.8 16.3C22.8 19.1 20.5 21 18 21C15.5 21 13.8 19.2 13.8 16.6C13.8 13.8 15.6 11.5 18 11.5Z"
-                    fill="#D99B26"
-                  />
-                </svg>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/assets/img/logo/logo-white.png" alt="بومیرو" className="h-7 w-7 object-contain" />
               </div>
               <div className="hidden flex-col sm:flex">
                 <span className="text-lg leading-none font-black text-white">بومیرو</span>
                 <span className="mt-0.5 text-[10px] font-semibold text-[#F0B849]">
-                  بوم‌گردی و ویلا
+                  مثل خونه خودت
                 </span>
               </div>
             </Link>
