@@ -59,6 +59,7 @@ class HomePageDataService
             'amazing_discounts' => AccommodationResource::collection($amazingDiscounts),
             'registration_banner' => $this->buildRegistrationBanner($sections['registration_banner']),
             'advertisements_banner' => $this->buildAdvertisementsBanner($sections['advertisements_banner']),
+            'frontend_theme' => \App\Models\Setting::query()->value('frontend_theme') ?: 'classic',
         ];
     }
 

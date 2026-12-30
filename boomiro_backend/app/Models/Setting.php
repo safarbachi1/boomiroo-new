@@ -14,6 +14,7 @@ class Setting extends Model
         'site_logo',
         'site_favicon',
         'theme_color',
+        'frontend_theme',
         'support_email',
         'support_phone',
         'google_analytics_id',

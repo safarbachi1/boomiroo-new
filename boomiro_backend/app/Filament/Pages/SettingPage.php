@@ -44,6 +44,7 @@ class SettingPage extends Page
         $this->data['seo_description'] = $this->data['seo_description'] ?? '';
         $this->data['seo_preview']     = $this->data['seo_preview'] ?? '';
         $this->data['theme_color']     = $this->data['theme_color'] ?? '';
+        $this->data['frontend_theme']  = $this->data['frontend_theme'] ?? 'classic';
         $this->data['seo_metadata']    = $this->data['seo_metadata'] ?? [];
         $this->data                    = EmailDataHelper::getEmailConfigFromDatabase($this->data);
 
@@ -228,6 +229,23 @@ class SettingPage extends Page
             })
             ->columns()
             ->statePath('social_network');
+        $arrTabs[] = Tabs\Tab::make('نمایش')
+            ->icon('heroicon-o-paint-brush')
+            ->schema([
+                Forms\Components\Radio::make('frontend_theme')
+                    ->label('حالت نمایش صفحه اصلی و فرانت‌اند')
+                    ->options([
+                        'classic' => 'کلاسیک (طرح فعلی سایت)',
+                        'modern'  => 'مدرن (طرح جدید با هدر شیشه‌ای و چیدمان حرفه‌ای)',
+                    ])
+                    ->descriptions([
+                        'classic' => 'نمایش نسخه اصلی فعلی سایت بدون هیچ تغییر ظاهری.',
+                        'modern'  => 'نمایش طراحی مدرن با حفظ کامل همه منوها، جستجو، رزرو و اتصال به دیتابیس.',
+                    ])
+                    ->default('classic')
+                    ->required()
+                    ->columnSpanFull(),
+            ]);
 
         return $form
             ->schema([Tabs::make('Tabs')->tabs($arrTabs)])
@@ -250,6 +268,8 @@ class SettingPage extends Page
         $data = $this->clearVariables($data);
 
         Setting::query()->updateOrCreate([], $data);
+
+        app(\App\Services\HomePage\HomePageDataService::class)->forgetCache(6);
 
         saved(__('Settings saved'));
 
