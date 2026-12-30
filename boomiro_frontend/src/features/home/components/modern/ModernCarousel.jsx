@@ -81,7 +81,6 @@ export default function ModernCarousel({
     ? 'bg-white/95 text-[#062122] shadow-[0_6px_18px_rgba(0,0,0,0.20)] hover:bg-white'
     : 'bg-[#F5F5F5]/95 text-[#1F2937] shadow-[0_6px_18px_rgba(15,23,42,0.14)] border border-[#E5E7EB] hover:bg-white';
 
-  const endCardHeightClass = endCard?.heightClass || 'h-[168px]';
   const endCardWidthClass = endCard?.widthClass || 'w-[260px] sm:w-[274px]';
 
   return (
@@ -136,11 +135,11 @@ export default function ModernCarousel({
         >
           {children}
 
-          {/* Special End-of-Carousel Card (blurred image + centered title + golden pill CTA) */}
+          {/* Special End-of-Carousel Card — ALWAYS full height matching sibling cards */}
           {endCard ? (
             <Link
               href={endCard.href || '/accommodations'}
-              className={`group/end relative shrink-0 snap-start self-start overflow-hidden rounded-3xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5 ${endCardWidthClass} ${endCardHeightClass}`}
+              className={`group/end relative shrink-0 snap-start self-stretch overflow-hidden rounded-3xl shadow-sm transition-transform duration-200 hover:-translate-y-0.5 min-h-[156px] ${endCardWidthClass}`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

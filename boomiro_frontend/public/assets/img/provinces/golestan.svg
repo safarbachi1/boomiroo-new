@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4AA7E8"/>
+      <stop offset="65%" stop-color="#9BD6FA"/>
+      <stop offset="100%" stop-color="#DDF3FF"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D89A63"/>
+      <stop offset="48%" stop-color="#F1BC84"/>
+      <stop offset="100%" stop-color="#BA7844"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B9733C"/>
+      <stop offset="50%" stop-color="#DC9559"/>
+      <stop offset="100%" stop-color="#99582B"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58B870"/>
+      <stop offset="100%" stop-color="#2E8B57"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3CA060"/>
+      <stop offset="100%" stop-color="#1E6B45"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky background -->
+  <rect width="320" height="320" fill="url(#sky)"/>
+
+  <!-- Soft sun & clouds -->
+  <circle cx="248" cy="68" r="24" fill="#FFF3B8" opacity="0.9"/>
+  <g fill="#FFFFFF" opacity="0.88">
+    <ellipse cx="78" cy="74" rx="34" ry="12"/>
+    <circle cx="64" cy="64" r="14"/>
+    <circle cx="88" cy="60" r="18"/>
+    <ellipse cx="240" cy="112" rx="28" ry="10"/>
+    <circle cx="228" cy="104" r="12"/>
+    <circle cx="248" cy="102" r="14"/>
+  </g>
+
+  <!-- Distant misty hills -->
+  <path d="M0 210 Q75 162 160 198 Q245 168 320 206 L320 320 L0 320 Z" fill="#7AC7A2" opacity="0.75"/>
+
+  <!-- Gonbad-e Kavus iconic tapered star-fluted brick tower -->
+  <g>
+    <!-- Conical roof -->
+    <polygon points="160,34 128,96 192,96" fill="url(#cone)"/>
+    <polygon points="160,34 150,96 170,96" fill="#EBA66C" opacity="0.5"/>
+    <!-- Roof band -->
+    <rect x="125" y="94" width="70" height="10" rx="3" fill="#9E5E30"/>
+    <!-- Main tapered body -->
+    <polygon points="130,104 190,104 200,256 120,256" fill="url(#tower)"/>
+    <!-- Vertical star-flute ribs -->
+    <line x1="142" y1="104" x2="136" y2="256" stroke="#B6743E" stroke-width="3" opacity="0.65"/>
+    <line x1="160" y1="104" x2="160" y2="256" stroke="#FCE0BE" stroke-width="3" opacity="0.55"/>
+    <line x1="178" y1="104" x2="184" y2="256" stroke="#9D5E2F" stroke-width="3" opacity="0.65"/>
+    <!-- Decorative Kufic frieze bands -->
+    <rect x="128" y="114" width="64" height="5" rx="2" fill="#A86532" opacity="0.65"/>
+    <rect x="122" y="218" width="76" height="5" rx="2" fill="#A86532" opacity="0.65"/>
+    <!-- Tall arched entrance doorway -->
+    <path d="M150 256 L150 226 Q160 212 170 226 L170 256 Z" fill="#6E3D1C"/>
+    <!-- Base platform -->
+    <rect x="108" y="252" width="104" height="12" rx="4" fill="#C98A54"/>
+  </g>
+
+  <!-- Mid rolling green hill -->
+  <path d="M-10 264 Q80 232 160 256 Q240 236 330 266 L330 320 L-10 320 Z" fill="url(#hill1)"/>
+
+  <!-- Cypress trees flanking tower -->
+  <g fill="#21724A">
+    <ellipse cx="90" cy="222" rx="14" ry="38"/>
+    <ellipse cx="64" cy="236" rx="12" ry="30"/>
+    <ellipse cx="232" cy="226" rx="14" ry="36"/>
+    <ellipse cx="258" cy="240" rx="11" ry="28"/>
+  </g>
+  <g fill="#2E8E5A">
+    <ellipse cx="86" cy="218" rx="7" ry="26"/>
+    <ellipse cx="228" cy="222" rx="7" ry="24"/>
+  </g>
+
+  <!-- Foreground gentle curve -->
+  <path d="M-10 286 Q110 258 210 282 Q275 294 330 278 L330 320 L-10 320 Z" fill="url(#hill2)"/>
+  <circle cx="48" cy="296" r="14" fill="#3AB067" opacity="0.75"/>
+  <circle cx="272" cy="298" r="16" fill="#3AB067" opacity="0.75"/>
+</svg>

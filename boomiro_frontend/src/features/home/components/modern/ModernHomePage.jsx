@@ -216,6 +216,26 @@ function ModernTourCard({ item, dark = false }) {
   );
 }
 
+
+const PROVINCE_LANDMARKS = [
+  { match: 'گیلان', src: '/assets/img/provinces/gilan.webp' },
+  { match: 'مازندران', src: '/assets/img/provinces/mazandaran.webp' },
+  { match: 'گلستان', src: '/assets/img/provinces/golestan.svg' },
+  { match: 'بوشهر', src: '/assets/img/provinces/bushehr.webp' },
+  { match: 'خوزستان', src: '/assets/img/provinces/khuzestan.webp' },
+  { match: 'سیستان', src: '/assets/img/provinces/sistan.webp' },
+  { match: 'خراسان', src: '/assets/img/provinces/mashhad.webp' },
+  { match: 'مشهد', src: '/assets/img/provinces/mashhad.webp' },
+];
+
+function getProvinceLandmark(name = '', fallback = '') {
+  const n = String(name || '');
+  for (const item of PROVINCE_LANDMARKS) {
+    if (n.includes(item.match)) return item.src;
+  }
+  return fallback || FALLBACK_HERO;
+}
+
 export default function ModernHomePage({
   bannerRes,
   announcementsData,
@@ -388,7 +408,6 @@ export default function ModernHomePage({
                 title: 'همه مقاصد ایران',
                 buttonLabel: 'مشاهده همه',
                 image: photoPool[0] || hero.desktop,
-                heightClass: 'h-[156px]',
                 widthClass: 'w-[200px] sm:w-[220px]',
               }}
               header={
@@ -411,27 +430,31 @@ export default function ModernHomePage({
               }
             >
               {homeInfoData.popular_provinces.map((p, idx) => {
-                const provImg =
-                  provincePhotos[(p.name || '').trim()] ||
-                  photoPool[idx % Math.max(1, photoPool.length)] ||
-                  FALLBACK_HERO;
+                const landmarkSrc = getProvinceLandmark(
+                  p?.name,
+                  provincePhotos[p?.name] || photoPool[idx % Math.max(photoPool.length, 1)] || FALLBACK_HERO,
+                );
                 return (
                   <Link
                     key={p.id || p.name}
                     href={`/accommodations?province=${encodeURIComponent(p.name || '')}`}
-                    className="group relative flex h-36 w-[215px] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl border border-[#E7E5E4] bg-[#0F3D3E] p-4 text-right shadow-sm transition hover:-translate-y-1 hover:border-[#D99B26]/60 hover:shadow-lg"
+                    className="group flex shrink-0 snap-start items-center gap-3 rounded-2xl border border-transparent bg-white p-1.5 pl-4 shadow-[0_2px_10px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#129B98]/35 hover:shadow-md"
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={provImg}
-                      alt={p.name}
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#062122]/90 via-[#062122]/30 to-transparent" />
-                    <div className="relative z-10">
-                      <div className="text-base font-black text-white">{p.name}</div>
-                      <div className="mt-0.5 text-[11px] font-bold text-[#F0B849] tabular-nums">
+                    <div className="h-[92px] w-[92px] shrink-0 overflow-hidden rounded-2xl bg-[#E6F4F1] sm:h-[104px] sm:w-[104px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={landmarkSrc}
+                        alt={p.name || 'مقصد گردشگری'}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="min-w-[84px] text-right">
+                      <div className="text-[11px] font-medium text-slate-500">اقامتگاه در</div>
+                      <div className="mt-0.5 text-sm font-black text-[#0F172A] sm:text-base">
+                        {p.name}
+                      </div>
+                      <div className="mt-1 text-[11px] font-semibold text-slate-500 tabular-nums">
                         {toFa(p.accommodations_count || 0)} اقامتگاه
                       </div>
                     </div>
@@ -488,7 +511,6 @@ export default function ModernHomePage({
                   title: 'تخفیف‌های سفرانگیز',
                   buttonLabel: 'مشاهده همه',
                   image: ensureHttps(homeInfoData.amazing_discounts[0]?.main_image?.url || homeInfoData.amazing_discounts[0]?.main_image || '') || hero.desktop,
-                  heightClass: 'h-[168px]',
                 }}
                 header={
                   <div className="text-[#062122]">
@@ -526,7 +548,6 @@ export default function ModernHomePage({
                 title: 'اقامتگاه‌های شمال',
                 buttonLabel: 'مشاهده همه',
                 image: ensureHttps(homeInfoData.north_accommodations[0]?.main_image?.url || homeInfoData.north_accommodations[0]?.main_image || '') || hero.desktop,
-                heightClass: 'h-[168px]',
               }}
               header={
                 <div>
@@ -539,7 +560,7 @@ export default function ModernHomePage({
                 </div>
               }
               action={
-                <Link href="/accommodations" className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F3D3E]">
+                <Link href={`/accommodations?text=${encodeURIComponent('شمال')}`} className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F3D3E]">
                   مشاهده همه <ArrowLeft className="h-3.5 w-3.5" />
                 </Link>
               }
@@ -557,11 +578,10 @@ export default function ModernHomePage({
             <div className="rounded-[2rem] border border-[#0F3D3E]/15 bg-[#E6F4F1] p-5 sm:p-6">
               <ModernCarousel
                 endCard={{
-                  href: '/accommodations',
+                  href: '/accommodations?instant_reserve=1',
                   title: 'رزرو فوری',
                   buttonLabel: 'مشاهده همه',
                   image: ensureHttps(homeInfoData.instant_bookings[0]?.main_image?.url || homeInfoData.instant_bookings[0]?.main_image || '') || hero.desktop,
-                  heightClass: 'h-[168px]',
                 }}
                 header={
                   <div>
@@ -621,7 +641,6 @@ export default function ModernHomePage({
                   title: 'جدیدترین تورها',
                   buttonLabel: 'مشاهده همه تورها',
                   image: ensureHttps(homeInfoData.latest_tours[0]?.main_image?.url || homeInfoData.latest_tours[0]?.main_image || '') || hero.desktop,
-                  heightClass: 'h-[144px]',
                 }}
                 header={
                   <div>
@@ -659,7 +678,6 @@ export default function ModernHomePage({
                 title: 'اقامتگاه‌های جنوب',
                 buttonLabel: 'مشاهده همه',
                 image: ensureHttps(homeInfoData.south_accommodations[0]?.main_image?.url || homeInfoData.south_accommodations[0]?.main_image || '') || hero.desktop,
-                heightClass: 'h-[168px]',
               }}
               header={
                 <div>
@@ -672,7 +690,7 @@ export default function ModernHomePage({
                 </div>
               }
               action={
-                <Link href="/accommodations" className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F3D3E]">
+                <Link href={`/accommodations?text=${encodeURIComponent('جنوب')}`} className="ml-1 inline-flex items-center gap-1 text-xs font-extrabold text-[#0F3D3E]">
                   مشاهده همه <ArrowLeft className="h-3.5 w-3.5" />
                 </Link>
               }
@@ -712,7 +730,6 @@ export default function ModernHomePage({
                 title: 'تورهای منتخب بومیرو',
                 buttonLabel: 'مشاهده همه تورها',
                 image: ensureHttps(homeInfoData.featured_tours[0]?.main_image?.url || homeInfoData.featured_tours[0]?.main_image || '') || hero.desktop,
-                heightClass: 'h-[144px]',
               }}
               header={
                 <div>
@@ -777,7 +794,6 @@ export default function ModernHomePage({
                 title: 'مجله گردشگری بومیرو',
                 buttonLabel: 'همه مطالب',
                 image: ensureHttps(homeInfoData.latest_posts[0]?.cover_photo_url || homeInfoData.latest_posts[0]?.cover_photo_path || '') || FALLBACK_HERO,
-                heightClass: 'h-[156px]',
               }}
               header={
                 <div>
