@@ -61,7 +61,7 @@ const Map = () => {
           height="100%"
           className=""
           version="1.1"
-          width="auto"
+          width="100%"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 700 600"
           preserveAspectRatio="xMinYMin"

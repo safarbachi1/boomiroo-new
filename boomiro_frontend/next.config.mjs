@@ -83,7 +83,7 @@ export default {
               "default-src 'self'",
 
               // Ø§Ø³Ú©Ø±ÛŒÙ¾Øªâ€ŒÙ‡Ø§ (MuChat + Porsline + Next.js chunks)
-              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.mu.chat https://*.mu.chat https://survey.porsline.ir",
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.mu.chat https://*.mu.chat https://survey.porsline.ir https://cdn.yektanet.com https://*.yektanet.com",
 
               // Ø§Ø³ØªØ§ÛŒÙ„â€ŒÙ‡Ø§ - Ø§Ø¬Ø§Ø²Ù‡ inline styles Ø¨Ø±Ø§ÛŒ Next.js
               "style-src 'self' 'unsafe-inline' https://cdn.mu.chat https://*.mu.chat",
@@ -95,10 +95,10 @@ export default {
               "font-src 'self' data: https://cdn.mu.chat https://*.mu.chat",
 
               // Ø¯Ø±Ø®ÙˆØ§Ø³Øªâ€ŒÙ‡Ø§ÛŒ Ø´Ø¨Ú©Ù‡ (API/WebSocket)
-              "connect-src 'self' https://panel.boomiro.com http://panel.boomiro.com https://cdn.mu.chat https://*.mu.chat https://survey.porsline.ir",
+              "connect-src 'self' https://panel.boomiro.com http://panel.boomiro.com https://cdn.mu.chat https://*.mu.chat https://survey.porsline.ir https://cdn.yektanet.com https://*.yektanet.com",
 
               // iframe Ø§Ø¬Ø§Ø²Ù‡ Ù¾Ø±Ø³â€ŒÙ„Ø§ÛŒÙ†
-              "frame-src 'self' https://survey.porsline.ir",
+              "frame-src 'self' https://survey.porsline.ir https://widget.mu.chat https://*.mu.chat",
 
               // Ø§Ø¬Ø§Ø²Ù‡ Ù†Ù…Ø§ÛŒØ´ iframe Ø¯Ø± Ø³Ø§ÛŒØª Ø®ÙˆØ¯ØªØ§Ù†
               "frame-ancestors 'self'",

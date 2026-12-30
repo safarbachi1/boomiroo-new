@@ -367,12 +367,12 @@ function TourCard({ tourDetail, variant, className }) {
           </div>
         </div>
         <div className="flex-start mt-auto w-full flex-col gap-[8px] rounded-[8px] bg-[#DFFBFA] px-[12px] py-[7px]">
-          <div className="flex-between w-full gap-[24px]">
-            <p className="text-txt-500 text-right text-[14px]"> قیمت </p>
+          <div className="flex-between w-full gap-[8px]">
+            <p className="text-txt-500 shrink-0 text-right text-[14px] whitespace-nowrap">قیمت</p>
             <div className="flex-center flex-col">
-              <div className="flex-center gap-[4px]">
-                <p className="text-brand-primary text-[16px] font-[600]">{getPrice()}</p>
-                <Icon name={ToomanIcon} />
+              <div className="flex-center gap-[4px] whitespace-nowrap">
+                <p className="text-brand-primary text-[15px] font-[600] whitespace-nowrap">{getPrice()}</p>
+                <Icon name={ToomanIcon} className="shrink-0" />
               </div>
             </div>
           </div>
