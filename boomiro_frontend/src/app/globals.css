@@ -3049,3 +3049,13 @@
 .modern-ken-burns {
   animation: modernKenBurns 26s ease-in-out infinite;
 }
+
+/* Hide MuChat launcher when Classic or Modern sidebar drawer is open */
+body.sidebar-open #muchat-loader-bubble-holder,
+body:has(#modern-sidebar-drawer) #muchat-loader-bubble-holder,
+body:has([data-slot="sheet-content"][data-state="open"]) #muchat-loader-bubble-holder,
+body:has([role="dialog"][data-state="open"]) #muchat-loader-bubble-holder {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
