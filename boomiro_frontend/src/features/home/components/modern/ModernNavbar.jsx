@@ -651,7 +651,6 @@ export default function ModernNavbar({ hasBanner = false }) {
                   <ShieldCheck className="h-3.5 w-3.5 text-[#146356]" />
                   <span>قوانین و مقررات</span>
                 </span>
-                <ChevronLeft className="h-3.5 w-3.5 opacity-35" />
               </button>
 
               {isLoggedIn ? (
