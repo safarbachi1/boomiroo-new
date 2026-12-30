@@ -288,53 +288,54 @@ class AccommodationController extends Controller
             });
         }
 
-        $accommodations = $query
-            ->with(['city', 'rooms.pricingCalendars', 'pricingCalendars'])->where('status', 1)
-            ->where('status_step', 'published')
-            ->get();
+        $query->where('status', 1)->where('status_step', 'published');
 
-        // سورت دستی بر اساس type و lowest specific_date_price
-        if ($request->filled('sort_by') && in_array($request->sort_by, ['cheapest', 'most_expensive'])) {
-            $sorted = $accommodations->sortBy(function ($acc) use ($request) {
-                $price = null;
-        
-                if ($acc->type === 'ecolodge') {
-                    $room = $acc->rooms->first();
-                    if ($room && $room->pricingCalendars->count()) {
-                        $priceRecord = $room->pricingCalendars->sortBy('specific_date_price')->first();
+        $page = (int) ($request->input('page') ?: LengthAwarePaginator::resolveCurrentPage());
+        $perPage = 18;
+        $sortBy = $request->input('sort_by');
+        $cacheParams = $request->all();
+        $cacheParams['page'] = $page;
+        ksort($cacheParams);
+        $cacheKey = 'accom_search_v2_' . md5(json_encode($cacheParams, JSON_UNESCAPED_UNICODE));
+
+        $response = Cache::remember($cacheKey, 120, function () use ($query, $request, $sortBy, $page, $perPage) {
+            if ($sortBy && in_array($sortBy, ['cheapest', 'most_expensive'], true)) {
+                $accommodations = $query
+                    ->with(['city', 'province', 'rooms.pricingCalendars', 'pricingCalendars'])
+                    ->get();
+
+                $sorted = $accommodations->sortBy(function ($acc) use ($sortBy) {
+                    $price = null;
+                    if ($acc->type === 'ecolodge') {
+                        $room = $acc->rooms->first();
+                        if ($room && $room->pricingCalendars->count()) {
+                            $priceRecord = $room->pricingCalendars->sortBy('specific_date_price')->first();
+                            $price = optional($priceRecord)->weekday_price;
+                        }
+                    } else {
+                        $priceRecord = $acc->pricingCalendars->sortBy('specific_date_price')->first();
                         $price = optional($priceRecord)->weekday_price;
                     }
-                } else {
-                    $priceRecord = $acc->pricingCalendars->sortBy('specific_date_price')->first();
-                    $price = optional($priceRecord)->weekday_price;
+                    return $sortBy === 'most_expensive' ? ($price ?? -1) : ($price ?? PHP_INT_MAX);
+                });
+
+                if ($sortBy === 'most_expensive') {
+                    $sorted = $sorted->reverse();
                 }
-        
-                // اگر گران‌ترین است، null را برابر با -1 کن که برود آخر لیست پس از reverse
-                if ($request->sort_by === 'most_expensive') {
-                    return $price ?? -1;
-                }
-        
-                // اگر ارزان‌ترین است، null را برابر با PHP_INT_MAX کن که برود آخر لیست
-                return $price ?? PHP_INT_MAX;
-            });
-        
-            if ($request->sort_by === 'most_expensive') {
-                $sorted = $sorted->reverse();
+
+                $currentPageItems = $sorted->slice(($page - 1) * $perPage, $perPage)->values();
+                $paginator = new LengthAwarePaginator($currentPageItems, $sorted->count(), $perPage, $page);
+            } else {
+                // Fast SQL pagination: never loads all 500+ accommodations & all pricing calendars into RAM!
+                $paginator = $query
+                    ->with(['city', 'province', 'images'])
+                    ->orderByDesc('id')
+                    ->paginate($perPage, ['*'], 'page', $page);
             }
-        } else {
-            $sorted = $accommodations;
-        }
 
-
-        // paginate دستی
-        $page = LengthAwarePaginator::resolveCurrentPage();
-        $perPage = 18;
-        $currentPageItems = $sorted->slice(($page - 1) * $perPage, $perPage)->values();
-        $paginator = new LengthAwarePaginator($currentPageItems, $sorted->count(), $perPage, $page);
-        $paginator->withPath($request->url())->appends($request->query());
-
-        // ریپرسنت کردن در فرمت JSON استاندارد
-        $response = AccommodationResource::collection($paginator)->response()->getData(true);
+            $paginator->withPath($request->url())->appends($request->query());
+            return AccommodationResource::collection($paginator)->response()->getData(true);
+        });
 
         return response()->json($response);
     }
