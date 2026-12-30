@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Navbar from '@/components/ui/navbar';
+import ModernNavbar from './ModernNavbar';
 import PromoBanner from '@/components/ui/banner/PromoBanner';
 import { Searchbar } from '@/components/ui/searchbar';
 import HeroImagePreload from '../HeroImagePreload';
@@ -255,13 +255,7 @@ export default function ModernHomePage({
       <HeroImagePreload banner={bannerRes} />
       <PromoBanner banner={homeInfoData?.advertisements_banner} />
 
-      <div
-        className={`pointer-events-none fixed left-0 z-40 flex w-full justify-center border-b border-white/10 bg-[#062122]/80 backdrop-blur-xl ${
-          hasBanner ? 'top-[60px]' : 'top-0'
-        }`}
-      >
-        <Navbar />
-      </div>
+      <ModernNavbar hasBanner={hasBanner} />
 
       <main className="w-full overflow-x-hidden">
         {/* Vibrant Luminous Cinematic Hero */}
@@ -354,7 +348,7 @@ export default function ModernHomePage({
         </section>
 
         {/* Compact Sticky Quick Nav */}
-        <section className="sticky top-0 z-30 border-b border-[#E7E5E4] bg-white/95 shadow-sm backdrop-blur-md">
+        <section className="sticky top-[72px] z-30 border-b border-[#E7E5E4] bg-white/95 shadow-sm backdrop-blur-md">
           <div className="modern-h-scroll mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8">
             {quickNav.map((item) => {
               const IconComp = item.icon;
