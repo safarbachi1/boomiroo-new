@@ -187,6 +187,7 @@ class AccommodationStepController extends Controller
             if ($request->hasFile('main_images')) {
                 $mainImage = $request->file('main_images');
                 $mainImagePath = $mainImage->store('accommodations/main', 'public');
+                \App\Services\Media\AutoWebpService::convertStoragePath($mainImagePath);
                 $accommodation->update(['main_images' => $mainImagePath]);
             }
     
@@ -202,6 +203,7 @@ class AccommodationStepController extends Controller
                         if ($file && $file->isValid()) {
                             $filename = time() . '_' . ($index + 1) . '.' . $file->getClientOriginalExtension();
                             $path = $file->storeAs('accommodations/gallery', $filename, 'public');
+                            \App\Services\Media\AutoWebpService::convertStoragePath($path);
                             
                             $imageModel = AccommodationImage::create([
                                 'accommodation_id' => $accommodation->id,
@@ -229,6 +231,7 @@ class AccommodationStepController extends Controller
                             if ($file && $file->isValid()) {
                                 $filename = time() . '_' . ($index + 1) . '.' . $file->getClientOriginalExtension();
                                 $path = $file->storeAs('accommodations/gallery', $filename, 'public');
+                            \App\Services\Media\AutoWebpService::convertStoragePath($path);
                                 
                                 $imageModel = AccommodationImage::create([
                                     'accommodation_id' => $accommodation->id,
@@ -488,6 +491,7 @@ class AccommodationStepController extends Controller
                         if ($image && $image->isValid()) {
                             $imageName = time() . '_' . uniqid() . '.' . $image->getClientOriginalExtension();
                             $imagePath = $image->storeAs('rooms', $imageName, 'public');
+                            \App\Services\Media\AutoWebpService::convertStoragePath($imagePath);
                             
                             DB::table('room_images')->insert([
                                 'room_id' => $room->id,

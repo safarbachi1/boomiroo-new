@@ -209,12 +209,23 @@ class AccommodationController extends Controller
                 }
             }
         }
-        if ($request->filled('province_id')) 
-        {
-                $query->where('province_id', $request->province_id);
+        if ($request->filled('province_id')) {
+            $provParam = trim((string) $request->province_id);
+            if (is_numeric($provParam)) {
+                $query->where('province_id', (int) $provParam);
+            } else {
+                $matchedProvIds = \App\Models\Location\Province::where('name', 'like', '%' . $provParam . '%')->pluck('id');
+                if ($matchedProvIds->isNotEmpty()) {
+                    $query->whereIn('province_id', $matchedProvIds);
+                } else {
+                    $query->whereHas('city', function ($q2) use ($provParam) {
+                        $q2->where('name', 'like', '%' . $provParam . '%');
+                    });
+                }
+            }
         }
 
-        if ($request->filled('instant_reserve') && $request->instant_reserve == true) {
+        if ($request->filled('instant_reserve') && filter_var($request->instant_reserve, FILTER_VALIDATE_BOOLEAN)) {
             $query->where('requires_approval', false);
         }
         if ($request->filled(['ne_lat', 'ne_lng', 'sw_lat', 'sw_lng'])) {
@@ -222,15 +233,35 @@ class AccommodationController extends Controller
                 ->whereBetween('longitude', [$request->sw_lng, $request->ne_lng]);
         }
         if ($request->filled('text')) {
-            $searchText = str_replace('شهر', '', $request->text);
-            $searchText = trim($searchText);
-        
-            $query->where(function ($q) use ($searchText) {
-                $q->where('name', 'like', '%' . $searchText . '%') // جستجو در نام اقامتگاه
-                  ->orWhereHas('city', function ($q2) use ($searchText) {
-                      $q2->where('name', 'like', '%' . $searchText . '%'); // جستجو در نام شهر
-                  });
-            });
+            $searchText = trim(str_replace(['شهر', 'استان'], '', (string) $request->text));
+            $regionMap = [
+                'شمال' => ['گیلان', 'مازندران', 'گلستان'],
+                'جنوب' => ['هرمزگان', 'بوشهر', 'خوزستان', 'سیستان و بلوچستان'],
+                'کویر' => ['یزد', 'کرمان', 'اصفهان', 'سمنان'],
+                'غرب' => ['کردستان', 'کرمانشاه', 'لرستان', 'ایلام'],
+            ];
+            $matchedRegion = null;
+            foreach ($regionMap as $rKey => $rProvs) {
+                if ($searchText === $rKey || mb_strpos($searchText, $rKey) !== false) {
+                    $matchedRegion = $rProvs;
+                    break;
+                }
+            }
+            if ($matchedRegion) {
+                $query->whereHas('province', function ($q2) use ($matchedRegion) {
+                    $q2->whereIn('name', $matchedRegion);
+                });
+            } elseif ($searchText !== '') {
+                $query->where(function ($q) use ($searchText) {
+                    $q->where('name', 'like', '%' . $searchText . '%')
+                      ->orWhereHas('city', function ($q2) use ($searchText) {
+                          $q2->where('name', 'like', '%' . $searchText . '%');
+                      })
+                      ->orWhereHas('province', function ($q3) use ($searchText) {
+                          $q3->where('name', 'like', '%' . $searchText . '%');
+                      });
+                });
+            }
         }
 
 

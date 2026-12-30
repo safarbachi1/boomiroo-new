@@ -111,3 +111,5 @@ Schedule::command(
     ->everyThirtyMinutes()
     ->between('10:00', '11:59')
     ->withoutOverlapping(15);
+
+\Illuminate\Support\Facades\Schedule::command('images:convert-webp --limit=300')->everyFiveMinutes()->withoutOverlapping();
